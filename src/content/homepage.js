@@ -31,5 +31,10 @@ export const subscriptions = [
   { id: 'institutional', icon: 'graduation', title: 'Institutional Subscription', text: 'Licensed access for academies, communities and institutions.' },
 ]
 
-export const researchViews = ['Fundamental', 'Technical', 'Institutional', 'Sentiment']
+export const researchViews = [
+  { icon: 'database', label: 'Fundamental' },
+  { icon: 'bars', label: 'Technical' },
+  { icon: 'bullion', label: 'Institutional' },
+  { icon: 'eye', label: 'Sentiment' },
+]
 export const examplePairs = ['EUR/USD', 'GBP/USD', 'USD/JPY', 'AUD/USD']

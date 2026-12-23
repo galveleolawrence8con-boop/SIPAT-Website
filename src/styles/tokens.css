@@ -29,12 +29,14 @@
   --line: #35493C;
   --font-body: 'Space Grotesk', system-ui, sans-serif;
   --font-data: 'IBM Plex Mono', ui-monospace, monospace;
-  --page-width: 77rem;
-  --gutter: clamp(1.125rem, 4.7vw, 4.5rem);
-  --section-space: clamp(1.75rem, 3.45vw, 3.5rem);
-  --header-height: clamp(3.4375rem, 5.37vw, 4rem);
+  --page-width: 79rem;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section-space: clamp(2.75rem, 1.5rem + 4.6vw, 6rem);
+  --section-gap: clamp(1.75rem, 4vw, 4rem);
+  --item-gap: clamp(1rem, 1.8vw, 1.5rem);
+  --header-height: clamp(4rem, 4.8vw, 4.5rem);
   --radius: .5rem;
   --control-height: 2.75rem;
-  --compact-text: clamp(.875rem, .82rem + .14vw, .975rem);
+  --section-text: clamp(1rem, .94rem + .2vw, 1.125rem);
   --duration: 180ms;
 }

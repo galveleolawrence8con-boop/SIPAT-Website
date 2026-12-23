@@ -6,8 +6,8 @@
   text-transform: uppercase;
 }
 
-.section-label + h2 { margin-top: .4rem; }
-.section-description { max-width: 49ch; margin-top: .5rem; color: var(--muted); }
+.section-label + h2 { margin-top: .65rem; }
+.section-description { max-width: 52ch; margin-top: .9rem; color: var(--muted); font-size: var(--section-text); line-height: 1.55; }
 
 .action {
   display: inline-flex;
@@ -68,8 +68,8 @@ a.action--text:hover { color: var(--lime); }
   align-items: center;
 }
 .nav-menu { flex: 1; justify-content: space-between; gap: 1rem; }
-.nav-links { flex: 1; justify-content: center; gap: clamp(.75rem, 1.65vw, 1.9rem); }
-.nav-actions { gap: .55rem; }
+.nav-links { flex: 1; justify-content: center; gap: clamp(.85rem, 1.9vw, 2.1rem); }
+.nav-actions { gap: .75rem; }
 
 .nav-item { position: relative; }
 .nav-link-row { display: flex; align-items: center; }
@@ -114,14 +114,14 @@ a.action--text:hover { color: var(--lime); }
 .nav-account-status { color: var(--muted); font-size: .875rem; }
 
 .site-footer {
-  padding-block: clamp(1.9rem, 3.25vw, 3.5rem) 1.25rem;
+  padding-block: clamp(2.25rem, 3.9vw, 3.75rem) 1.5rem;
   background: var(--dark);
   border-top: 1px solid var(--line);
 }
-.footer-main { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.6rem; padding-bottom: 1.35rem; }
+.footer-main { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--section-gap); padding-bottom: 1.75rem; }
 .footer-brand p { max-width: 28ch; color: var(--muted); }
 .footer-brand .footer-tagline { margin: .5rem 0 .25rem; color: var(--porcelain); font-weight: 700; }
-.footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.footer-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); gap: var(--item-gap); }
 .footer-links h2 { margin-bottom: .35rem; font-size: .95rem; letter-spacing: 0; }
 .footer-links a { display: inline-flex; align-items: center; min-height: var(--control-height); color: var(--muted); font-size: .94rem; }
 .footer-links a:hover { color: var(--lime); }
@@ -162,7 +162,7 @@ a.action--text:hover { color: var(--lime); }
 }
 
 @media (max-width: 61.999rem) {
-  :root { --header-height: 3.75rem; }
+  :root { --header-height: 4rem; }
 
   html:has(.nav-menu[data-open='true']) { overflow-y: hidden; }
 
