@@ -11,7 +11,7 @@ export default function SubscriptionOverview() {
     <section className="section-pad subscriptions" id="subscriptions" aria-labelledby="subscriptions-title" tabIndex={-1}>
       <span id="pricing" className="legacy-anchor" aria-hidden="true" />
       <div className="container subscription-layout">
-        <SectionHeading id="subscriptions-title" label="Accessible Financial Intelligence" title="Flexible Subscription Access">
+        <SectionHeading id="subscriptions-title" label="Accessible Financial Intelligence" title="Flexible and Affordable">
           Explore individual and institutional access to SIPAT’s financial research tools.
         </SectionHeading>
         <div className="subscription-options">

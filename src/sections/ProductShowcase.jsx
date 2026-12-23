@@ -1,4 +1,5 @@
 import Icon from '../components/ui/Icon.jsx'
+import logo from '../assets/branding/sipat-logo.png'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
 import { examplePairs, productCapabilities, researchViews } from '../content/homepage.js'
 
@@ -9,7 +10,8 @@ function DevicePreview() {
         <div className="laptop">
           <div className="laptop-screen">
             <div className="preview-topbar">
-              <strong>SIPAT</strong><span>Market Intelligence</span><span>Design preview</span>
+              <img src={logo} width="848" height="202" alt="" />
+              <span>Market Intelligence</span><span>Design preview</span>
             </div>
             <div className="preview-layout">
               <div className="preview-sidebar">
@@ -39,7 +41,7 @@ function DevicePreview() {
         </div>
         <div className="phone">
           <div className="phone-screen">
-            <strong>SIPAT</strong>
+            <img className="phone-brand" src={logo} width="848" height="202" alt="" />
             <span className="phone-title">Market Scanner</span>
             <span className="phone-category">Forex</span>
             {examplePairs.map((pair) => <span className="phone-row" key={pair}>{pair}<b>—</b></span>)}

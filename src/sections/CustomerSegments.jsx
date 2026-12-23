@@ -8,7 +8,7 @@ export default function CustomerSegments() {
       <span id="audience" className="legacy-anchor" aria-hidden="true" />
       <div className="container customer-layout">
         <SectionHeading id="customers-title" label="Designed for Every Level" title="A Trading Intelligence Partner for Every Trader">
-          Whether you’re just starting, building experience or managing a professional strategy, SIPAT helps you put market information in context.
+          From your first trades to a professional strategy, SIPAT helps you put market information in context.
         </SectionHeading>
         <div className="customer-grid">
           {customerSegments.map(({ icon, title, text }) => (

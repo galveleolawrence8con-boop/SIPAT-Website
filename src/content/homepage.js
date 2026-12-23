@@ -1,9 +1,9 @@
 export const markets = [
-  { icon: 'candlesticks', title: 'Forex', detail: 'Major, Minor, Exotic' },
-  { icon: 'bars', title: 'Equities', detail: 'Local & Global Stocks' },
-  { icon: 'trend', title: 'Indices', detail: 'Global Market Indices' },
-  { icon: 'bullion', title: 'Commodities', detail: 'Gold, Oil, Metals & More' },
-  { icon: 'bitcoin', title: 'Crypto', detail: 'Major Digital Assets' },
+  { id: 'forex', icon: 'candlesticks', title: 'Forex', detail: 'Major, Minor, Exotic' },
+  { id: 'equities', icon: 'bars', title: 'Equities', detail: 'Local & Global Stocks' },
+  { id: 'indices', icon: 'trend', title: 'Indices', detail: 'Global Market Indices' },
+  { id: 'commodities', icon: 'bullion', title: 'Commodities', detail: 'Gold, Oil, Metals & More' },
+  { id: 'crypto', icon: 'bitcoin', title: 'Crypto', detail: 'Major Digital Assets' },
 ]
 
 export const productCapabilities = [
@@ -21,9 +21,9 @@ export const workflow = [
 ]
 
 export const customerSegments = [
-  { icon: 'person', title: 'Beginner Traders', text: 'Build market understanding with guided research and accessible explanations.' },
-  { icon: 'bars', title: 'Seasoned Traders', text: 'Compare analytical factors and assess market context more efficiently.' },
-  { icon: 'crown', title: 'Professional Traders', text: 'Review detailed market factors within a structured research process.' },
+  { icon: 'person', title: 'Beginner Traders', text: 'Understand market context with guided research and clear explanations.' },
+  { icon: 'bars', title: 'Seasoned Traders', text: 'Compare analytical factors and assess market context efficiently.' },
+  { icon: 'crown', title: 'Professional Traders', text: 'Review detailed market factors in a structured research process.' },
 ]
 
 export const subscriptions = [

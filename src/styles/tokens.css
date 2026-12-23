@@ -34,5 +34,7 @@
   --section-space: clamp(1.75rem, 3.45vw, 3.5rem);
   --header-height: clamp(3.4375rem, 5.37vw, 4rem);
   --radius: .5rem;
+  --control-height: 2.75rem;
+  --compact-text: clamp(.875rem, .82rem + .14vw, .975rem);
   --duration: 180ms;
 }

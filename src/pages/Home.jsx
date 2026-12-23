@@ -1,6 +1,6 @@
+import { useEffect } from 'react'
 import Navbar from '../components/layout/Navbar.jsx'
 import Footer from '../components/layout/Footer.jsx'
-import { useEffect } from 'react'
 import Hero from '../sections/Hero.jsx'
 import MarketCoverage from '../sections/MarketCoverage.jsx'
 import ProductShowcase from '../sections/ProductShowcase.jsx'

@@ -1,3 +1,5 @@
+import { markets } from '../content/homepage.js'
+
 export const site = {
   name: 'SIPAT',
   tagline: 'See What Matters.',
@@ -23,7 +25,13 @@ export const links = {
   partnerships: { label: 'Partnerships', href: '#partnerships' },
 }
 
-export const primaryLinks = [links.product, links.markets, links.workflow, links.subscriptions, links.partnerships]
+export const primaryLinks = [
+  { ...links.product, submenu: [links.workflow, links.customers] },
+  { ...links.markets, submenu: markets.map(({ id, title }) => ({ label: title, href: `#${id}` })) },
+  links.workflow,
+  links.subscriptions,
+  links.partnerships,
+]
 
 export const memberLinks = [
   { label: 'Sign In', href: site.destinations.signIn, variant: 'text' },

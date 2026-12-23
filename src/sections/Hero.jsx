@@ -1,5 +1,7 @@
-import heroSmall from '../assets/images/hero-research-660.webp'
+import heroSmall from '../assets/images/hero-research-420.webp'
+import heroMedium from '../assets/images/hero-research-660.webp'
 import heroLarge from '../assets/images/hero-research-1200.webp'
+import heroFull from '../assets/images/hero-research-1536.webp'
 import ActionLink from '../components/ui/ActionLink.jsx'
 import { links, site } from '../config/site.js'
 
@@ -8,8 +10,8 @@ export default function Hero() {
     <section className="hero" id="top" aria-labelledby="hero-title" tabIndex={-1}>
       <span id="home" className="legacy-anchor" aria-hidden="true" />
       <div className="hero-media">
-        <img src={heroLarge} srcSet={`${heroSmall} 660w, ${heroLarge} 1200w`}
-          sizes="(min-width: 48rem) 68vw, 100vw" width="1200" height="800"
+        <img src={heroLarge} srcSet={`${heroSmall} 420w, ${heroMedium} 660w, ${heroLarge} 1200w, ${heroFull} 1536w`}
+          sizes="(min-width: 48rem) min(68vw, 1472px), 100vw" width="1536" height="1024"
           alt="A person reviewing information on a phone beside a window" fetchPriority="high" />
       </div>
       <div className="container hero-inner">
