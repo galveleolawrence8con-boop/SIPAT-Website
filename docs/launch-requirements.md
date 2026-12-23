@@ -17,12 +17,13 @@ The production domain and hosting provider are pending confirmation. Use HTTPS a
 | Hero and product visuals | Original hero photo and matching public-use laptop and mobile artwork pending |
 | Social share image | Approved file pending |
 | Attribution and marketing copy | Confirm exact copyright language, product claims, market availability and subscription descriptions |
+| Five additional public routes | Separate scope approval pending. See the [proposed public sitemap](architecture.md#proposed-public-sitemap). |
 
 Use [Asset inventory](asset-inventory.md) to track replacements and approvals. Keep internal reference files outside the repo and build.
 
 ## Public release checks
 
-- Verify the deployed homepage, approved images, all anchors and the Member System handoff.
+- Run the [automated homepage checks](running-commands.md) and verify the deployed homepage, approved images, all anchors and the Member System handoff.
 - Confirm the final canonical URL and absolute social share image URL. Verify Open Graph and social metadata. Generate a sitemap if required for the chosen host.
 - Remove review-only `noindex, nofollow` when the public release is approved. Verify the live page and host-root crawler instructions.
 - Confirm the production build contains only cleared assets. Exercise keyboard navigation, check mobile layouts and run the final browser and SEO checks on the host.

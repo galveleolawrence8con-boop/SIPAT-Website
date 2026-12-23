@@ -41,3 +41,10 @@ npm run preview
 ```
 
 Vite writes the production site to `dist/`. See [Launch requirements](docs/launch-requirements.md) for static hosting, approved URLs and assets, and release verification. The [QA checklist](docs/qa-checklist.md) records the browser tests and local screenshot locations.
+
+To run the browser regression suite after building the site:
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```

@@ -11,8 +11,12 @@ Use the latest Node.js 22 LTS patch, at least 22.13.0 in the 22.x line, with npm
 | Lint | `npm run lint` |
 | Build static output | `npm run build` |
 | Serve built output locally | `npm run preview` |
+| Install the Playwright browser | `npx playwright install chromium` |
+| Test the built site in Chromium | `npm run test:e2e` |
 
 Run these commands from the root folder. Vite binds to `127.0.0.1` for development and preview. Development normally uses port 5173 and preview port 4173. Open the URL Vite prints. To require a specific available port, pass `-- --port 4192 --strictPort` to the npm script. Press Ctrl+C to stop a server before replacing its dependencies.
+
+Run `npm run build` before browser tests. Playwright starts its own production preview on port 4173. Keep this port free during the test run. Test failure traces and screenshots go under the ignored `output/playwright/test-results/` directory. On Linux CI, install Chromium and its system dependencies with `npx playwright install --with-deps chromium`.
 
 ## Common issues
 
