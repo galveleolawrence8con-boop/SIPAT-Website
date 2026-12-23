@@ -1,16 +1,43 @@
-# React + Vite
+# SIPAT Corporate Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The corporate website for SIPAT, a financial market intelligence product of APTIVARA Technologies, introduces its market coverage, analytical capabilities, intelligence workflow, customer segments and subscription options. The responsive homepage links to the separate SIPAT Member System once the approved Sign In and Get Started destinations are configured.
 
-Currently, two official plugins are available:
+Use the latest Node.js 22 LTS patch, at least 22.13.0 within the 22.x line, and npm. Check both are available.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+node --version
+npm --version
+```
 
-## React Compiler
+For a fresh checkout, run these commands from the parent folder. If the repository is already downloaded, open that folder directly.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+git clone https://github.com/galveleolawrence8con-boop/SIPAT-Website.git
+cd SIPAT-Website
+```
 
-## Expanding the ESLint configuration
+Install the locked dependencies on a fresh checkout or after the lockfile changes, then start the site.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```sh
+npm ci
+npm run dev
+```
+
+Open the URL printed by Vite, normally http://127.0.0.1:5173. Press Ctrl+C in the same terminal to stop the server. For everyday development, run `npm run dev` from the project folder.
+
+The corporate website is a static React frontend. Configure approved external destinations before public release. See [Local running commands](docs/running-commands.md) for setup and troubleshooting.
+
+Validate the source and build the website.
+
+```sh
+npm run lint
+npm run build
+```
+
+Preview the production build locally.
+
+```sh
+npm run preview
+```
+
+Vite writes the production site to `dist/`. See [Launch requirements](docs/launch-requirements.md) for static hosting, approved URLs and assets, and release verification. The [QA checklist](docs/qa-checklist.md) records the browser tests and local screenshot locations.
