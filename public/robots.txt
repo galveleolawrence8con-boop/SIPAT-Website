@@ -1,0 +1,3 @@
+# Review previews use the homepage noindex directive.
+User-agent: *
+Disallow:
