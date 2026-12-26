@@ -1,6 +1,6 @@
 # SIPAT Corporate Website
 
-The corporate website for SIPAT, a financial market intelligence product of APTIVARA Technologies, introduces its market coverage, analytical capabilities, intelligence workflow, customer segments and subscription options. The responsive homepage links to the separate SIPAT Member System once the approved Sign In and Get Started destinations are configured.
+The corporate website for SIPAT, a financial market intelligence product of APTIVARA Technologies, includes the homepage plus standalone Product, Markets, How It Works, Pricing and Partnerships pages. The site links to the separate SIPAT Member System once the approved Sign In and Get Started destinations are configured.
 
 Use the latest Node.js 22 LTS patch, at least 22.13.0 within the 22.x line, and npm. Check both are available.
 

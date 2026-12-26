@@ -13,7 +13,7 @@ This pass started on `main` at `b5ecb0ca96a494b28cab5ae33a1a73952b17c1c6` with p
 
 ## Phase 7
 
-Started from `eb9d5ba` on the verified `main` branch. The current release remains a single static homepage. The [proposed public sitemap](architecture.md#proposed-public-sitemap) records the five additional routes, entry-point approach and content requirements for later approval.
+Started from `eb9d5ba` on the verified `main` branch. Phase 7 refined the static homepage and added automated quality checks. The [public sitemap](architecture.md#public-sitemap) now documents the five standalone informational routes implemented in Phase 8.
 
 | Checkpoint | Implementation | Validation and remote |
 | --- | --- | --- |
@@ -21,6 +21,15 @@ Started from `eb9d5ba` on the verified `main` branch. The current release remain
 | Browser regression | Added `playwright.config.js`, the homepage test suite and a pinned development dependency for Playwright. | `a57d6cd` verified on `origin/main`. All 19 tests passed against the built site after a clean locked install. |
 | GitHub Actions | Added `.github/workflows/quality.yml` for locked install, lint, build and Chromium on pushes and pull requests. | `e24fcd9` verified on `origin/main`. The same build and browser commands passed locally. [First hosted quality run](https://github.com/galveleolawrence8con-boop/SIPAT-Website/actions/runs/51407434870) |
 | Documentation | Updated the README and technical notes. Recorded the proposed routes, visual comparison, regression test commands and release blockers. | See [QA checklist](qa-checklist.md) for the final preview checks. |
+
+## Phase 8 — Standalone informational routes
+
+| Checkpoint | Implementation | Validation and remaining work |
+| --- | --- | --- |
+| Multi-page architecture | Added `/product/`, `/markets/`, `/how-it-works/`, `/pricing/` and `/partnerships/` as folder-based HTML entries with dedicated React page modules and a shared page layout. Registered all six HTML entries in Vite’s multi-page build. | `npm.cmd run lint` passed. `npm.cmd run build` passed and generated all six HTML entries under `dist/`. |
+| Navigation and content | Updated shared navigation and footer links; retained the homepage’s section anchors and added market-category anchors. Added page-specific titles, descriptions and social metadata. | Local production preview loaded Product, Markets and Pricing directly; no browser console errors were captured on the inspected preview page. |
+| Accuracy and release state | Marked Forex as the initial focus and other asset categories as roadmap items. Pricing and partnership copy explicitly state that official terms and inquiry destinations remain pending. | All new pages retain `noindex, nofollow`. Do not publish until remaining artwork, product availability, pricing, inquiry destinations and production host are confirmed. |
+| Automated route regression | Expanded Playwright coverage from 19 to 24 tests, including direct visits and refreshes for all five routes. | Attempted locally, but all tests were blocked before test execution because the configured Playwright Chromium headless-shell executable is missing. Browser installation previously failed with `ECONNRESET`; rerun after the browser dependency is available. |
 
 ## Release dependencies
 

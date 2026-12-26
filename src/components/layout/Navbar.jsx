@@ -4,7 +4,14 @@ import ActionLink from '../ui/ActionLink.jsx'
 import BrandLogo from '../ui/BrandLogo.jsx'
 import Icon from '../ui/Icon.jsx'
 
-const readHash = () => legacySections[window.location.hash] ?? window.location.hash
+const readHash = () => {
+  const path = window.location.pathname
+  if (path === '/' || path === '/index.html') {
+    const hash = legacySections[window.location.hash] ?? window.location.hash
+    return hash ? `/${hash}` : '/'
+  }
+  return `${path}${window.location.hash}`
+}
 const desktopQuery = '(min-width: 62rem)'
 
 export default function Navbar() {
@@ -105,13 +112,13 @@ export default function Navbar() {
         <div className="nav-menu" id="primary-menu" data-open={open} inert={!desktop && !open}>
           <ul className="nav-links" role="list">
             {primaryLinks.map(({ label, href, submenu }) => {
-              const submenuId = submenu && `nav-${href.slice(1)}`
+              const submenuId = submenu && `nav-${href.replace(/\W/g, '')}`
               const isExpanded = expanded === submenuId
 
               return (
                 <li className="nav-item" key={href}>
                   <div className="nav-link-row">
-                    <a href={href} aria-current={active === href ? 'location' : undefined}
+                    <a href={href} aria-current={active === href ? 'page' : undefined}
                       data-current={submenu?.some((item) => item.href === active) || undefined}
                       onClick={closeAfterNavigation}>{label}</a>
                     {submenu && (

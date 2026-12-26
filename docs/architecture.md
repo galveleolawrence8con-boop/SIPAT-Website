@@ -1,6 +1,6 @@
-# Homepage architecture
+# Website architecture
 
-The SIPAT Corporate Website introduces APTIVARA Technologies’ financial market intelligence product and directs visitors to the separate SIPAT Member System once its approved destinations are configured. React renders a single homepage through `main.jsx` → `App.jsx` → `pages/Home.jsx`. Vite builds a static site in `dist/`.
+The SIPAT Corporate Website introduces APTIVARA Technologies’ financial market intelligence product and directs visitors to the separate SIPAT Member System once its approved destinations are configured. React renders the homepage and five standalone informational routes through `main.jsx` → `App.jsx` → route page modules. Vite builds a static multi-page site in `dist/`.
 
 - `components/layout/` contains the sticky header and footer. The header shares links and nested disclosures across desktop and mobile.
 - `components/ui/` contains the shared wordmark, action links, section headings and SVG line icons.
@@ -11,28 +11,28 @@ The SIPAT Corporate Website introduces APTIVARA Technologies’ financial market
 
 ## Navigation
 
-The homepage includes `#top`, `#markets`, `#product`, `#how-it-works`, `#customers`, `#subscriptions`, `#partnerships` and `#footer`. Legacy fragments `#home`, `#audience` and `#pricing` still resolve. Scroll padding leaves room for the sticky header. Direct visits to a fragment scroll after React mounts.
+The homepage retains `#top`, `#markets`, `#product`, `#how-it-works`, `#customers`, `#subscriptions`, `#partnerships` and `#footer`. Legacy fragments `#home`, `#audience` and `#pricing` still resolve. Product, Markets, How It Works, Pricing and Partnerships also have standalone routes. The Markets submenu links to category anchors such as `/markets/#forex`. Scroll padding leaves room for the sticky header. Direct visits to a fragment scroll and move focus after React mounts.
 
-Product and Markets remain direct links. Their adjacent chevrons disclose existing homepage destinations. Market submenu links target the individual market strip entries. Both disclosures use native buttons with `aria-expanded` and `aria-controls`, and their children remain ordinary links. Escape closes the innermost disclosure and returns focus to its button. Mobile navigation contains scrolling inside the open panel, closes on selection or outside click, and resets when the layout crosses the desktop breakpoint. Choosing an internal link moves focus to its destination.
+Product and Markets are direct route links. Their adjacent chevrons disclose related destinations. Market submenu links target the market cards on `/markets/`; the Product submenu links to How It Works and the homepage customer section. Both disclosures use native buttons with `aria-expanded` and `aria-controls`, and their children remain ordinary links. Escape closes the innermost disclosure and returns focus to its button. Mobile navigation contains scrolling inside the open panel, closes on selection or outside click, and resets when the layout crosses the desktop breakpoint.
 
 The corporate site uses regular external links for the Member System. Configure its approved destinations in `src/config/site.js`. Member authentication, account management, billing and dashboards live outside this application.
 
 Responsive layout and interaction references used in this pass include [web.dev Learn Responsive Design](https://web.dev/learn/design/), the [WAI disclosure navigation pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/), [WCAG 2.2](https://www.w3.org/TR/WCAG22/) and [MDN’s reduced-motion guidance](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion).
 
-## Proposed public sitemap
+## Public sitemap
 
-The approved scope is `/` and its section anchors. Five additional routes are proposed and await scope approval.
+The approved informational scope includes `/` and five additional standalone routes. Member authentication, account management, billing and dashboards remain outside this application.
 
 | Route | Status | Purpose and required inputs |
 | --- | --- | --- |
 | `/` | Current homepage | Introduce SIPAT, markets, workflow, customer segments and subscription options. |
-| `/product/` | Proposed | Explain the product and confirmed capabilities, with approved desktop and mobile artwork and guidance for intended audiences. |
-| `/markets/` | Proposed | Explain Forex, Equities, Indices, Commodities and Cryptocurrency. Clearly identify confirmed availability and planned coverage. |
-| `/how-it-works/` | Proposed | Explain Data, Analyze, Explain and Understand, including data collection, analytical rules, factor interpretation, AI-assisted explanations and independent decision-making. |
-| `/pricing/` | Proposed | Explain individual and institutional access using confirmed plan details, benefits and approved subscription destinations. |
-| `/partnerships/` | Proposed | Describe institutional and educational opportunities for academies, schools, financial literacy organizations, trading communities and institutions. Use an approved inquiry destination. |
+| `/product/` | Implemented | Explain SIPAT’s research-first approach and documented product direction. Product artwork and live feature availability remain subject to confirmation. |
+| `/markets/` | Implemented | Explain Forex, Equities, Indices, Commodities and Cryptocurrency. Distinguish the initial Forex focus from roadmap categories whose availability is unconfirmed. |
+| `/how-it-works/` | Implemented | Explain Data, Analyze, Explain and Understand, including analytical factors, AI-assisted explanations and independent decision-making. |
+| `/pricing/` | Implemented | Explain individual and institutional access categories without inventing prices, benefits or purchase destinations. |
+| `/partnerships/` | Implemented | Describe potential educational and institutional collaboration areas. An official inquiry destination is still pending. |
 
-After approval, add a folder-based HTML entry and a React page module for each approved route. Register the HTML inputs in Vite’s `build.rolldownOptions.input` so each route produces its own `dist/<route>/index.html`. Reuse the layout, brand and UI components, tokens and content where appropriate. Centralize public URLs and keep existing homepage fragments usable. Give each page its own title, description and canonical URL when the production host is confirmed. Test built HTML, direct visits, refreshes, cross-page links and Back/Forward before publishing. [Vite multi-page build guide](https://vite.dev/guide/build.html#multi-page-app)
+Each route has a folder-based HTML entry and a React page module. Vite registers these entries in `build.rolldownOptions.input`, producing `dist/<route>/index.html`. Routes reuse the shared layout, brand, UI components, tokens and content. Each HTML entry has a page-specific title, description and social metadata; canonical URLs remain unset until the production host is confirmed. Validate built HTML, direct visits, refreshes, cross-page links and Back/Forward before publishing. [Vite multi-page build guide](https://vite.dev/guide/build.html#multi-page-app)
 
 ## Automated checks
 

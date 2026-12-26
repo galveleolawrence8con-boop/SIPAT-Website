@@ -16,18 +16,18 @@ export const site = {
 }
 
 export const links = {
-  home: { label: 'Home', href: '#top' },
-  markets: { label: 'Markets', href: '#markets' },
-  product: { label: 'Product', href: '#product' },
-  workflow: { label: 'How It Works', href: '#how-it-works' },
-  customers: { label: 'Who It’s For', href: '#customers' },
-  subscriptions: { label: 'Pricing', href: '#subscriptions' },
-  partnerships: { label: 'Partnerships', href: '#partnerships' },
+  home: { label: 'Home', href: '/' },
+  markets: { label: 'Markets', href: '/markets/' },
+  product: { label: 'Product', href: '/product/' },
+  workflow: { label: 'How It Works', href: '/how-it-works/' },
+  customers: { label: 'Who It’s For', href: '/#customers' },
+  subscriptions: { label: 'Pricing', href: '/pricing/' },
+  partnerships: { label: 'Partnerships', href: '/partnerships/' },
 }
 
 export const primaryLinks = [
   { ...links.product, submenu: [links.workflow, links.customers] },
-  { ...links.markets, submenu: markets.map(({ id, title }) => ({ label: title, href: `#${id}` })) },
+  { ...links.markets, submenu: markets.map(({ id, title }) => ({ label: title, href: `/markets/#${id}` })) },
   links.workflow,
   links.subscriptions,
   links.partnerships,
@@ -39,7 +39,7 @@ export const memberLinks = [
 ]
 
 export const legacySections = {
-  '#home': links.home.href,
-  '#audience': links.customers.href,
-  '#pricing': links.subscriptions.href,
+  '#home': '#top',
+  '#audience': '#customers',
+  '#pricing': '#subscriptions',
 }

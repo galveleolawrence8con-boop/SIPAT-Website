@@ -1,4 +1,4 @@
-# SIPAT homepage QA
+# SIPAT website QA
 
 ## Phase 7 build and automated regression
 
@@ -61,3 +61,11 @@ Lighthouse 13.9.1 measured the built local preview in Chrome’s simulated mobil
 | Cumulative Layout Shift | 0 | 0.001 |
 
 A cold 390px Chrome visit requested one hero candidate, the 420px WebP. Lighthouse marked the preview non-indexable because it uses `noindex, nofollow`. Final SEO validation depends on the approved production domain and publishing setup.
+
+## Phase 8 multi-page route checks
+
+The five informational routes are now separate Vite HTML entries and use a shared React page layout. `npm.cmd run lint` and `npm.cmd run build` passed, and the production build contains `dist/index.html` plus each route’s `index.html`. Product, Markets and Pricing were opened directly in the local production preview; the inspected preview page had no captured browser console errors.
+
+The expanded 24-test Playwright suite was attempted, but no test reached its assertions because the configured Chromium headless-shell executable is missing at `C:\Users\David\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe`. Reinstall the matching Playwright browser and rerun `npm run test:e2e` before release. This is an environment blocker, not a passing browser regression result.
+
+All new pages remain `noindex, nofollow`. Product screenshots, live feature and market availability, subscription prices and terms, official partnership/contact destinations, canonical URLs and the production host remain release dependencies.

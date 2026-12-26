@@ -17,7 +17,7 @@ The production domain and hosting provider are pending confirmation. Use HTTPS a
 | Hero and product visuals | Original hero photo and matching public-use laptop and mobile artwork pending |
 | Social share image | Approved file pending |
 | Attribution and marketing copy | Confirm exact copyright language, product claims, market availability and subscription descriptions |
-| Five additional public routes | Separate scope approval pending. See the [proposed public sitemap](architecture.md#proposed-public-sitemap). |
+| Five additional public routes | Implemented locally; run route and browser QA before release. Product artwork, live market availability, plan terms and partnership inquiry details remain pending. See the [public sitemap](architecture.md#public-sitemap). |
 
 Use [Asset inventory](asset-inventory.md) to track replacements and approvals. Keep internal reference files outside the repo and build.
 

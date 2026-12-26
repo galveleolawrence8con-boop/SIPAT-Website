@@ -71,7 +71,7 @@ test('supports keyboard disclosure navigation and restores focus on Escape', asy
 
   await markets.click()
   await nav.getByRole('link', { name: 'Forex', exact: true }).click()
-  await expect(page).toHaveURL(/#forex$/)
+  await expect(page).toHaveURL(/\/markets\/#forex$/)
   await expect(page.locator('#forex')).toBeFocused()
   await expect(markets).toHaveAttribute('aria-expanded', 'false')
 })
@@ -93,8 +93,8 @@ test('opens, dismisses, and follows links in the mobile navigation', async ({ pa
 
   await menu.click()
   await pricing.click()
-  await expect(page).toHaveURL(/#subscriptions$/)
-  await expect(page.locator('#subscriptions')).toBeFocused()
+  await expect(page).toHaveURL(/\/pricing\/$/)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(menu).toHaveAttribute('aria-expanded', 'false')
 })
 
@@ -145,5 +145,27 @@ for (const viewport of viewports) {
     const mobileToggle = page.getByRole('button', { name: 'Menu', exact: true })
     if (viewport.width < 992) await expect(mobileToggle).toBeVisible()
     else await expect(mobileToggle).toBeHidden()
+  })
+}
+
+const publicRoutes = [
+  { path: '/product/', title: 'See the factors behind the market.', cards: 4 },
+  { path: '/markets/', title: 'A roadmap for multi-asset market intelligence.', cards: 5 },
+  { path: '/how-it-works/', title: 'From raw data to clearer understanding.', cards: 4 },
+  { path: '/pricing/', title: 'Access options are being finalized.', cards: 2 },
+  { path: '/partnerships/', title: 'Build financial understanding together.', cards: 4 },
+]
+
+for (const route of publicRoutes) {
+  test(`loads and refreshes ${route.path} as a standalone page`, async ({ page }) => {
+    const response = await page.goto(route.path)
+    expect(response?.ok()).toBe(true)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(route.title)
+    await expect(page.locator('.detail-card-grid .detail-card')).toHaveCount(route.cards)
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow')
+    await expect(page.getByRole('contentinfo')).toBeVisible()
+
+    await page.reload()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(route.title)
   })
 }
