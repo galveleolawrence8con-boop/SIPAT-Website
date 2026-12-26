@@ -15,18 +15,13 @@ export default function ContentPage({ pageKey }) {
   const destination = page.destination && site.destinations[page.destination.key]
 
   useEffect(() => {
-    document.title = `${page.title} | SIPAT`
-    document.querySelector('meta[name="description"]')?.setAttribute('content', page.description)
-
     const hash = window.location.hash.slice(1)
     const target = hash ? document.getElementById(hash) : null
     if (target) {
       target.scrollIntoView({ behavior: 'instant' })
       target.focus({ preventScroll: true })
-    } else {
-      window.scrollTo({ top: 0, behavior: 'instant' })
     }
-  }, [page])
+  }, [])
 
   return (
     <>
@@ -47,7 +42,7 @@ export default function ContentPage({ pageKey }) {
               </div>
             </div>
             {pageKey === 'product' && (
-              <ProductVisual sizes="(min-width: 58rem) min(53vw, 50rem), min(90vw, 50rem)" />
+              <ProductVisual loading="eager" sizes="(min-width: 58rem) min(53vw, 50rem), min(90vw, 50rem)" />
             )}
             {page.summary && (
               <aside className="detail-summary" aria-labelledby="detail-summary-title">

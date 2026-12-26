@@ -17,7 +17,7 @@ export default function ProductShowcase() {
             ))}
           </ul>
         </div>
-        <ProductVisual sizes="(min-width: 54rem) min(55vw, 50rem), min(90vw, 50rem)" />
+        <ProductVisual sizes="(min-width: 53rem) min(55vw, 50rem), min(90vw, 50rem)" />
       </div>
     </section>
   )
