@@ -1,71 +1,27 @@
-# SIPAT website QA
+# SIPAT quality assessment
 
-## Phase 7 build and automated regression
+## Comprehensive refinement
 
 | Check | Result |
 | --- | --- |
-| Runtime | Node.js 22.24.0 LTS and npm 10.9.9 for local verification |
-| Clean dependencies | `npm ci` passed in an isolated checkout against the exact candidate lockfile with Playwright 1.64.1 as a development dependency. |
-| Lint and build | `npm run lint` and `npm run build` passed. Vite generated one public HTML entry, `dist/index.html`. |
-| Production output | JavaScript 234.91 kB (73.54 kB gzip), CSS 18.37 kB (4.97 kB gzip). |
-| Preview | Vite’s production preview returned HTTP 200 at `http://127.0.0.1:4192/`. |
-| Browser suite | `npm run test:e2e` passed all 19 Chromium tests against a production build. |
+| Baseline | `f07087c` was current with `origin/main` at the initial fetch. All 24 existing Playwright tests passed. |
+| Runtime and dependencies | Node.js 22.24.0 and npm 10.9.9. A clean `npm ci --offline` used the exact repository lockfile, installed 147 packages and reported zero audit findings from the local cache. Playwright Chromium installation verification passed. |
+| Lint and build | `npm run lint` and `npm run build` passed. Vite generated `dist/index.html` and five nested HTML entries. The final production JS was 245.45 kB (76.31 kB gzip). CSS was 21.42 kB (5.14 kB gzip). |
+| Production preview | `npm run preview -- --port 4192 --strictPort` served the built site on `http://127.0.0.1:4192/`. |
+| Chromium regression | All 41 tests passed via `npm run test:e2e`. The suite verifies art, favicon and logo, HTML entry responses and refreshes, deep links and focus, desktop and mobile menus, touch and enlarged text, and responsive layout for all pages. |
 
-The browser suite checks the six homepage sections, transparent wordmark, favicon, hero image, valid fragment targets, desktop disclosures, mobile navigation, direct fragment visits and reloads. It fails on browser errors, failing HTTP responses, clipped content or horizontal overflow. It covers the 13 requested widths from 320 through 3440px and two landscape sizes. Test failure artifacts are saved under the ignored `output/playwright/test-results/` directory. The GitHub Actions workflow runs the locked install, lint, build and Chromium suite for pushes and pull requests.
+## Cross-browser and visual verification
 
-## Responsive and accessibility verification
+Chrome 159.0.8154.113, Edge 159.0.4402.78, Firefox 157 and Playwright WebKit 27.2 each passed 23 viewport checks on every route. Tests inspected text and component overflow, checked the primary heading and monitored browser, console and HTTP errors. The width matrix included 320, 360, 375, 390, 414, 430, 640, 768, 820, 1024, 1180, 1280, 1366, 1440, 1536, 1920, 2560 and 3440 CSS pixels, plus 844 × 390 phone landscape, 1024 × 540 short-height, tablet landscape and the 991/992px navigation boundary. The supplemental matrix ran with reduced motion. The Chromium suite also checked mobile touch links and relevant focus behavior.
 
-Chrome 159, Edge 159, Playwright Firefox 157 and Playwright WebKit 27.2 completed a supplemental browser matrix with zero page errors, console errors or failing HTTP responses.
+Real Chromium page zoom at 200% reduced the CSS viewport from 1264 × 805 to 632 × 402. All six routes reflowed without horizontal overflow and also passed with 200% root text enlargement at that zoom. Physical devices and native Safari were outside the test environment.
 
-| Group | Tested width × height in CSS pixels |
-| --- | --- |
-| Phones | 320 × 568, 360 × 800, 375 × 812, 390 × 844, 414 × 896, 430 × 932 |
-| Tablets | 640 × 900, 768 × 1024, 820 × 1180, 1180 × 820 |
-| Laptop and desktop | 1024 × 768, 1280 × 720, 1366 × 768, 1440 × 900, 1536 × 864 |
-| Large desktop | 1920 × 1080, 2560 × 1440, 3440 × 1440 |
-| Additional landscape checks | 568 × 320, 844 × 390, 1024 × 390 |
+Captured 30 before and 30 after full-page screenshots covering all six routes at 390, 768, 1024, 1440 and 3440px. Evidence is in `output/playwright/comprehensive-before/` and `output/playwright/comprehensive-after/`. The desktop review sheet is `output/playwright/comprehensive-comparison.jpg`. Compared the 1024px homepage to the reference mockup and reviewed the other widths, including the new mobile crop and legibility of the scale-preserved device artwork. Rebalanced the Product and Partnerships grids after the first review. The original homepage section order and branding remain recognizable, with shorter hero proportions and the requested supplied imagery.
 
-Chrome also passed a 19-width resize sweep around the section layout and navigation breakpoints. Chromium at 200% browser zoom reflowed to 632 × 402 CSS pixels. The menu still opened and closed, and a separate 200% root text enlargement at that zoom produced no horizontal overflow.
+## Loading and search readiness
 
-Verified keyboard focus order, Escape and outside-click dismissal, destination focus, sticky-header clearance, legacy anchor visits and reduced-motion behavior. WebKit’s Tab preference skips anchors in the harness, so link focus was set before testing keyboard activation and dismissal there. Native Safari, physical devices and screen readers were outside these runs. The Sign In, Get Started and View Subscription Plans actions still show unavailable states because approved destinations are pending.
+Fresh Chromium sessions at 390px selected one 420px hero request at 1× and one 840px request at 2×. The 1440px case selected one 1200px request. Product artwork loaded on both the homepage and Product route. The homepage defers it below the fold and Product prioritizes it as its main visual.
 
-## Visual comparison
+Lighthouse 13.9.1 ran against every route using local Chrome mobile and desktop profiles. The JSON reports are in `output/playwright/comprehensive-after/`. All six routes scored 100 for performance, accessibility and best practices on both profiles. All scored 66 for SEO because the review build retains `noindex, nofollow`. The homepage measured 1.5 s mobile and 0.4 s desktop LCP, with CLS of 0 and 0.001 respectively. Lab results reflect the local preview environment.
 
-Reviewed the original mockup and Phase 7 full-page captures at 390, 768, 1024, 1440, 1920 and 3440px plus landscape and zoom captures. The local files are under `output/playwright/` as `phase7-*.png`.
-
-| Section | Guide mockup y-range at 1024px | Phase 7 render y-range at 1024px |
-| --- | --- | --- |
-| Header | 0–55 | 0–64 |
-| Hero | 55–427 | 64–512 |
-| Markets | 427–503 | 512–627 |
-| Product | 503–920 | 627–1183 |
-| Workflow | 920–1146 | 1183–1634 |
-| Customers | 1146–1354 | 1634–2024 |
-| Subscriptions | 1354–1536 | 2024–2400 |
-| Footer | Outside the reference | 2400–2693 |
-
-The revised page follows the mockup’s section order, photographic hero, market strip and laptop-and-phone composition. More vertical space and larger type are intentional. The hero photo and device artwork remain development visuals pending approved replacements.
-
-## Lighthouse
-
-Lighthouse 13.9.1 measured the built local preview in Chrome’s simulated mobile and desktop profiles. Local reports are saved alongside the screenshots.
-
-| Metric | Mobile | Desktop |
-| --- | ---: | ---: |
-| Performance | 100 | 100 |
-| Accessibility | 100 | 100 |
-| Best Practices | 100 | 100 |
-| SEO | 66 | 66 |
-| Largest Contentful Paint | 1.4 s | 0.4 s |
-| Total Blocking Time | 50 ms | 0 ms |
-| Cumulative Layout Shift | 0 | 0.001 |
-
-A cold 390px Chrome visit requested one hero candidate, the 420px WebP. Lighthouse marked the preview non-indexable because it uses `noindex, nofollow`. Final SEO validation depends on the approved production domain and publishing setup.
-
-## Phase 8 multi-page route checks
-
-The five informational routes are now separate Vite HTML entries and use a shared React page layout. `npm.cmd run lint` and `npm.cmd run build` passed, and the production build contains `dist/index.html` plus each route’s `index.html`. Product, Markets and Pricing were opened directly in the local production preview; the inspected preview page had no captured browser console errors.
-
-The expanded 24-test Playwright suite was attempted, but no test reached its assertions because the configured Chromium headless-shell executable is missing at `C:\Users\David\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe`. Reinstall the matching Playwright browser and rerun `npm run test:e2e` before release. This is an environment blocker, not a passing browser regression result.
-
-All new pages remain `noindex, nofollow`. Product screenshots, live feature and market availability, subscription prices and terms, official partnership/contact destinations, canonical URLs and the production host remain release dependencies.
+Confirm the final public imagery, social sharing image, Member System, subscription and business inquiry destinations and hosting setup before changing indexing. See [Launch requirements](launch-requirements.md).

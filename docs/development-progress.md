@@ -29,10 +29,26 @@ Started from `eb9d5ba` on the verified `main` branch. Phase 7 refined the static
 | Multi-page architecture | Added `/product/`, `/markets/`, `/how-it-works/`, `/pricing/` and `/partnerships/` as folder-based HTML entries with dedicated React page modules and a shared page layout. Registered all six HTML entries in Vite’s multi-page build. | `npm.cmd run lint` passed. `npm.cmd run build` passed and generated all six HTML entries under `dist/`. |
 | Navigation and content | Updated shared navigation and footer links; retained the homepage’s section anchors and added market-category anchors. Added page-specific titles, descriptions and social metadata. | Local production preview loaded Product, Markets and Pricing directly; no browser console errors were captured on the inspected preview page. |
 | Accuracy and release state | Marked Forex as the initial focus and other asset categories as roadmap items. Pricing and partnership copy explicitly state that official terms and inquiry destinations remain pending. | All new pages retain `noindex, nofollow`. Do not publish until remaining artwork, product availability, pricing, inquiry destinations and production host are confirmed. |
-| Automated route regression | Expanded Playwright coverage from 19 to 24 tests, including direct visits and refreshes for all five routes. | Attempted locally, but all tests were blocked before test execution because the configured Playwright Chromium headless-shell executable is missing. Browser installation previously failed with `ECONNRESET`; rerun after the browser dependency is available. |
+| Automated route regression | Expanded Playwright coverage from 19 to 24 tests, including direct visits and refreshes for all five routes. | All 24 tests passed in the comprehensive refinement baseline on `f07087c`. |
+
+## Comprehensive refinement
+
+Fetched `origin/main` and audited the existing six routes, both project guides, the approved homepage mockup and the supplied replacement artwork before editing. Saved baseline and revised full-page captures for each route at five widths. The baseline showed a tall, tightly cropped hero and nearly identical content layouts across the five standalone pages.
+
+| Checkpoint | Result | Verified push |
+| --- | --- | --- |
+| Hero | Integrated the supplied photograph, mobile crop, fluid type and matching responsive preloads. | `c8432ca` |
+| Product artwork | Replaced the CSS device layout with the supplied artwork and marked it as illustrative. | `c8df347` |
+| Homepage | Balanced section spacing and header alignment, linked market categories, organized the mobile workflow and connected access options to their public pages. | `5f89ce0` |
+| Standalone pages | Gave Product, Markets, How It Works, Pricing and Partnerships route-specific compositions while retaining the same static entries. | `feda381` |
+| Route accessibility | Normalized explicit HTML URLs and preserved active state and focus for deep links and keyboard navigation. | `78f5a8b` |
+| Performance | Prioritized the shared device artwork on Product and kept it lazy on Home. Retained metadata in the HTML entries. | `1da01c4` |
+| Visual QA and regression | Balanced the four-item grids and expanded the test suite to cover images, all routes, touch and enlarged text. | `690b930` |
+
+See the [QA checklist](qa-checklist.md) for verified measurements and visual evidence.
 
 ## Release dependencies
 
-The original standalone hero photograph, matching approved desktop and mobile product artwork, and social share image are still pending. The guide’s separate USDCAD scorecard differs from the EURUSD-style mockup device, so the shipped device art remains an explicitly labeled illustration without live data.
+The supplied generated hero photograph and device concept are integrated for review. Confirm permission for public use, and obtain approved operational screenshots and a social sharing image for launch.
 
 Obtain the official Member System and subscription destinations, partnership, contact and support information, and the approved production domain. Confirm the brand derivatives and attribution for deployment, configure canonical and social metadata, then finalize indexing on the approved host. See [launch requirements](launch-requirements.md), [asset inventory](asset-inventory.md) and [QA checklist](qa-checklist.md).

@@ -18,6 +18,8 @@ Run these commands from the root folder. Vite binds to `127.0.0.1` for developme
 
 Run `npm run build` before browser tests. Playwright starts its own production preview on port 4173. Keep this port free during the test run. Test failure traces and screenshots go under the ignored `output/playwright/test-results/` directory. On Linux CI, install Chromium and its system dependencies with `npx playwright install --with-deps chromium`.
 
+The regression suite visits Home and the five informational routes in the built preview. For manual review, start `npm run preview` and visit `/product/`, `/markets/#forex`, `/how-it-works/`, `/pricing/` and `/partnerships/` directly as well as `/`.
+
 ## Common issues
 
 - If dependencies are missing or stale, check `node --version` and rerun `npm ci`. On Windows, stop the project’s Vite processes first if the native Rolldown binary is in use.

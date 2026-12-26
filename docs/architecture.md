@@ -36,4 +36,10 @@ Each route has a folder-based HTML entry and a React page module. Vite registers
 
 ## Automated checks
 
-`tests/e2e/home.spec.js` tests the built homepage with Playwright. The GitHub Actions workflow installs locked dependencies, runs lint and the static build, installs Chromium and runs the suite on pushes and pull requests.
+`tests/e2e/home.spec.js` tests all six built HTML entries with Playwright, including route links, deep links, image candidates, keyboard and touch navigation, and layouts up to 3440px. The GitHub Actions workflow installs locked dependencies, runs lint and the static build, installs Chromium and runs the suite on pushes and pull requests.
+
+## Comprehensive refinement
+
+The five standalone pages use the existing `ContentPage` layout with route-specific composition. Product shares the homepage’s device figure. Markets presents a highlighted Forex entry followed by the roadmap. How It Works presents an ordered process. Pricing compares the two access categories, and Partnerships groups the potential audiences. Each HTML entry owns its metadata and the shared route resolver handles both folder URLs and explicit `index.html` URLs.
+
+The homepage has a photographic `picture` with a mobile crop. Its media conditions and candidates match the two preload links. Product reuses the device in its first section and preloads one responsive asset. Homepage pricing and partnership links lead to the informational routes while official signup, purchase and inquiry destinations are pending.

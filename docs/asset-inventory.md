@@ -1,17 +1,15 @@
-# Asset inventory
+# SIPAT asset inventory
 
-| Asset | Use | Source and status | Original → bundled format and dimensions |
+| Asset | Source | Published variant and use | Approval status |
 | --- | --- | --- | --- |
-| `src/assets/branding/sipat-logo.png` | Header, footer and illustrative device screens | Official wordmark extracted from the Product Familiarization Guide. The source remains intact outside the repository. The derived PNG removes the white matte and preserves the artwork’s proportions, interior color and letterforms. | Opaque PNG 1694 × 403 → transparent lossless PNG 848 × 202, 76,960 bytes |
-| `public/favicon.png` | Browser tab | Eye symbol cropped from the same processed SIPAT artwork, proportionally fit into a transparent square. Replaces the temporary monogram. | Motif from processed wordmark → transparent PNG 64 × 64, 3,777 bytes |
-| `hero-research-{420,660,1200,1536}.webp` | Preloaded responsive hero photo | Existing development photo, generated for the site in a prior pass. The approved standalone mockup photograph is still pending. All variants derive from the same original image. | PNG 1536 × 1024 → WebP 420 × 280, 660 × 440, 1200 × 800 and 1536 × 1024, about 11 to 77 kB |
-| Desktop device illustration | Laptop in Product Showcase | CSS and HTML concept based on the homepage mockup’s arrangement. Phase 7 simplifies the display to a Forex research overview and four analysis categories. The separate guide dashboard remains a private reference. Approved desktop artwork is pending. | HTML/CSS, fluid screen near 1.55:1 |
-| Mobile device illustration | Overlapping scanner phone | CSS and HTML concept showing example currency pairs. Approved matching mobile artwork is pending. | HTML/CSS, fluid frame near 0.53:1 |
-| `src/components/ui/Icon.jsx` | Header, hero, markets, workflow, audience and subscriptions | Vector line equivalents based on the approved mockup’s icon concepts. Original standalone artwork remains pending. | Inline SVG, 24 × 24 viewBox |
-| Social share image | Open Graph and social metadata | Approved image and production URL pending. | 1200 × 630 WebP proposed |
-| `space-grotesk-latin.woff2` | Interface and editorial text | Google Fonts Latin variable subset. SIL Open Font License included. | WOFF2, 22,288 bytes |
-| `ibm-plex-mono-latin.woff2` | Device preview’s technical labels | Google Fonts Latin medium subset. SIL Open Font License included. | WOFF2, 14,904 bytes |
+| `src/assets/branding/sipat-logo.png` | Official wordmark from the Product Familiarization Guide, original retained privately | Transparent PNG, 848 × 202. Shared by the header and footer. | Supplied brand artwork preserved. |
+| `public/favicon.png` | Eye symbol from the supplied SIPAT wordmark | Transparent PNG, 64 × 64. Used on every route. | Existing brand derivative. |
+| `hero-research-{660,1200,1672}.webp` | Supplied generated photograph, “Confident professional checking phone by window.png” (1672 × 941) | 660 × 371, 1200 × 675 and 1672 × 941 WebP. Desktop and tablet hero candidates, 18–63 kB. | Supplied for this refinement. Final public-use approval remains pending. |
+| `hero-research-mobile-{420,840}.webp` | Right-side crop of the same supplied photograph | 420 × 374 and 840 × 749 WebP. Keeps the subject’s face, hands and phone in view on mobile, 17–44 kB. | Same review status as the hero. |
+| `product-showcase-{640,1000,1672}.webp` | Supplied generated concept, “Premium market research across two screens.png” (1672 × 941) | 640 × 360, 1000 × 563 and 1672 × 941 WebP, 24–95 kB. Uncropped laptop-and-phone artwork shared by Home and Product. | Illustrative marketing concept. Approved operational screenshots remain pending. |
+| `src/components/ui/Icon.jsx` | Vector line equivalents based on the homepage mockup | Inline SVG, 24 × 24 viewBox. Navigation, sections and informational pages. | Existing icon set preserved. |
+| `space-grotesk-latin.woff2` | Google Fonts Latin variable subset | WOFF2, 22,288 bytes. Interface and editorial text. | SIL Open Font License included. |
+| `ibm-plex-mono-latin.woff2` | Google Fonts Latin medium subset | WOFF2, 14,904 bytes. Workflow step numbers and technical labels. | SIL Open Font License included. |
+| Social share image | Pending approved public asset | Proposed 1200 × 630 WebP. | Pending approval and production URL. |
 
-The logo’s alpha includes clear counters and partial-coverage edges. The derivation used the source raster’s white matte and filled colors, with no generative reconstruction or color replacement in opaque source areas. The local proof at `output/playwright/sipat-logo-proof.png` shows the wordmark on Forest Black, Deep Green and Porcelain.
-
-The build excludes the guide, raw homepage composite and dashboard reference. The device concepts are labeled as illustrative and omit prices, scores and charts. Phase 7 keeps the existing wordmark, favicon and four hero source files. Before replacing the development assets, verify image rights and inspect product captures for private information. Supply intrinsic image dimensions, retain eager priority for the principal hero, and lazy-load approved below-the-fold product imagery.
+The original PNGs, internal guides and reference mockups stay outside the repository. The device figure describes the research view in alt text and displays the caption “Illustrative product visualization. Not live market data.” Home lazy-loads the device image. Product preloads its own responsive candidate, and Home uses separate media-specific preloads for the hero. The image dimensions and responsive layout reserve space before the files load.

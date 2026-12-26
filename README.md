@@ -48,3 +48,5 @@ To run the browser regression suite after building the site:
 npx playwright install chromium
 npm run test:e2e
 ```
+
+The suite checks all six static routes, navigation and focus, responsive images, and overflow from small phones to ultrawide screens.
