@@ -1,7 +1,8 @@
-import heroSmall from '../assets/images/hero-research-420.webp'
+import heroMobile from '../assets/images/hero-research-mobile-420.webp'
+import heroMobileRetina from '../assets/images/hero-research-mobile-840.webp'
 import heroMedium from '../assets/images/hero-research-660.webp'
 import heroLarge from '../assets/images/hero-research-1200.webp'
-import heroFull from '../assets/images/hero-research-1536.webp'
+import heroFull from '../assets/images/hero-research-1672.webp'
 import ActionLink from '../components/ui/ActionLink.jsx'
 import { links, site } from '../config/site.js'
 
@@ -9,11 +10,13 @@ export default function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title" tabIndex={-1}>
       <span id="home" className="legacy-anchor" aria-hidden="true" />
-      <div className="hero-media">
-        <img src={heroLarge} srcSet={`${heroSmall} 420w, ${heroMedium} 660w, ${heroLarge} 1200w, ${heroFull} 1536w`}
-          sizes="(min-width: 48rem) min(68vw, 1472px), 100vw" width="1536" height="1024"
+      <picture className="hero-media">
+        <source media="(width < 48rem)" sizes="100vw" width="840" height="749"
+          srcSet={`${heroMobile} 420w, ${heroMobileRetina} 840w`} />
+        <img src={heroLarge} srcSet={`${heroMedium} 660w, ${heroLarge} 1200w, ${heroFull} 1672w`}
+          sizes="min(79vw, 1472px)" width="1672" height="941"
           alt="A person reviewing information on a phone beside a window" fetchPriority="high" />
-      </div>
+      </picture>
       <div className="container hero-inner">
         <div className="hero-copy">
           <p className="section-label hero-label">AI-powered market intelligence</p>

@@ -7,9 +7,12 @@
     <meta name="description" content="SIPAT, a product of APTIVARA Technologies, brings financial data and explainable market analysis together to support independent research." />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
-    <link rel="preload" as="image" fetchpriority="high"
-      imagesrcset="/src/assets/images/hero-research-420.webp 420w, /src/assets/images/hero-research-660.webp 660w, /src/assets/images/hero-research-1200.webp 1200w, /src/assets/images/hero-research-1536.webp 1536w"
-      imagesizes="(min-width: 48rem) min(68vw, 1472px), 100vw" />
+    <link rel="preload" as="image" fetchpriority="high" media="(width &lt; 48rem)"
+      imagesrcset="/src/assets/images/hero-research-mobile-420.webp 420w, /src/assets/images/hero-research-mobile-840.webp 840w"
+      imagesizes="100vw" />
+    <link rel="preload" as="image" fetchpriority="high" media="(width >= 48rem)"
+      imagesrcset="/src/assets/images/hero-research-660.webp 660w, /src/assets/images/hero-research-1200.webp 1200w, /src/assets/images/hero-research-1672.webp 1672w"
+      imagesizes="min(79vw, 1472px)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SIPAT" />
     <meta property="og:title" content="SIPAT — See What Matters" />
