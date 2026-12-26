@@ -30,11 +30,3 @@ export const subscriptions = [
   { id: 'individual', icon: 'person', title: 'Individual Subscription', text: 'Access available SIPAT research features for personal use.' },
   { id: 'institutional', icon: 'graduation', title: 'Institutional Subscription', text: 'Licensed access for academies, communities and institutions.' },
 ]
-
-export const researchViews = [
-  { icon: 'database', label: 'Fundamental' },
-  { icon: 'bars', label: 'Technical' },
-  { icon: 'bullion', label: 'Institutional' },
-  { icon: 'eye', label: 'Sentiment' },
-]
-export const examplePairs = ['EUR/USD', 'GBP/USD', 'USD/JPY', 'AUD/USD']
