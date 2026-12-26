@@ -1,124 +1,35 @@
-export const routeContent = {
-  product: {
-    eyebrow: 'SIPAT / PRODUCT',
-    title: 'See the factors behind the market.',
-    description: 'SIPAT is a financial market intelligence product from APTIVARA Technologies. It brings market information and explainable analysis into a structured research experience designed to support independent judgment.',
-    actions: [
-      { label: 'How it works', href: '/how-it-works/' },
-      { label: 'Explore markets', href: '/markets/' },
-    ],
-    sectionLabel: 'A clearer research process',
-    sectionTitle: 'Structure for complex information',
-    sectionDescription: 'SIPAT’s product direction focuses on making market context easier to inspect, compare and understand.',
-    items: [
-      { icon: 'eye', title: 'Explainable analytical scores', text: 'Review the factors that contribute to an analytical score instead of treating an output as a black box.' },
-      { icon: 'bars', title: 'Multi-dimensional context', text: 'Bring fundamental, technical, institutional, sentiment and economic perspectives into a structured research view.' },
-      { icon: 'chip', title: 'AI-assisted interpretation', text: 'Use AI-assisted explanations to help interpret market information. Insights are for research, not instructions to trade.' },
-      { icon: 'database', title: 'Research-first experience', text: 'Organize information to support informed, independent decisions without replacing personal judgment.' },
-    ],
-    noteLabel: 'Research workspace',
-    note: 'The proposed workspace brings together a scanner, scorecards and source details. Scorecards show which factors contribute to an assessment so you can compare conflicting evidence.',
-    closingTitle: 'Understand the process behind the insight.',
-    closingText: 'Explore how SIPAT organizes data, analysis, explanation and market context.',
-    closingAction: { label: 'Explore the workflow', href: '/how-it-works/' },
-  },
-  markets: {
-    eyebrow: 'SIPAT / MARKETS',
-    title: 'A roadmap for multi-asset market intelligence.',
-    description: 'Explore the market categories planned for SIPAT’s research workspace, from currency pairs to a wider range of assets.',
-    summary: {
-      icon: 'candlesticks',
-      title: 'Forex is the initial focus',
-      text: 'Equities, indices, commodities and cryptocurrency are on the expansion roadmap.',
-    },
-    actions: [
-      { label: 'How it works', href: '/how-it-works/' },
-      { label: 'Explore the product', href: '/product/' },
-    ],
-    sectionLabel: 'Market categories',
-    sectionTitle: 'Coverage by asset class',
-    items: [
-      { id: 'forex', icon: 'candlesticks', title: 'Forex', status: 'Initial focus', text: 'Major, minor and exotic currency pairs are part of SIPAT’s stated Forex focus. Exact supported instruments and live availability should be confirmed.' },
-      { id: 'equities', icon: 'bars', title: 'Equities', status: 'Roadmap', text: 'Local and global stocks are identified as a planned coverage category; current availability is not confirmed.' },
-      { id: 'indices', icon: 'trend', title: 'Indices', status: 'Roadmap', text: 'Global market indices are included in the expansion roadmap; current availability is not confirmed.' },
-      { id: 'commodities', icon: 'bullion', title: 'Commodities', status: 'Roadmap', text: 'Gold, oil, metals and other commodities are roadmap categories, not a claim of current live coverage.' },
-      { id: 'crypto', icon: 'bitcoin', title: 'Cryptocurrency', status: 'Roadmap', text: 'Major digital assets are identified in the broader roadmap; current availability is not confirmed.' },
-    ],
-    noteLabel: 'Important availability note',
-    note: 'Coverage plans can differ from current product availability. Confirm supported markets and instruments before relying on them for research.',
-    closingTitle: 'See how market context is organized.',
-    closingText: 'Follow the four-step research workflow behind SIPAT’s approach.',
-    closingAction: { label: 'View how it works', href: '/how-it-works/' },
-  },
-  workflow: {
-    eyebrow: 'SIPAT / HOW IT WORKS',
-    title: 'From raw data to clearer understanding.',
-    description: 'SIPAT’s proposed research workflow brings market information together and shows the reasoning behind it, so you can assess it independently.',
-    actions: [
-      { label: 'Explore the product', href: '/product/' },
-      { label: 'Explore markets', href: '/markets/' },
-    ],
-    sectionLabel: 'The intelligence workflow',
-    sectionTitle: 'Four steps, one clearer view',
-    sectionDescription: 'A structured path from source information to an explanation that people can assess independently.',
-    items: [
-      { icon: 'database', title: 'Data', text: 'Bring market, economic and institutional information together as inputs to the research process.' },
-      { icon: 'bars', title: 'Analyze', text: 'Organize information through multi-dimensional market analysis and analytical rules.' },
-      { icon: 'chip', title: 'Explain', text: 'Surface contributing factors and use AI-assisted explanations to make analytical context easier to interpret.' },
-      { icon: 'eye', title: 'Understand', text: 'Review the context, consider uncertainty and retain responsibility for independent decisions.' },
-    ],
-    noteLabel: 'Independent judgment',
-    note: 'SIPAT is presented as a market research and informational product. Explanations do not guarantee outcomes or replace independent assessment.',
-    closingTitle: 'Start with the product’s purpose.',
-    closingText: 'Learn what SIPAT is designed to bring together and how it supports research.',
-    closingAction: { label: 'Explore the product', href: '/product/' },
-  },
-  pricing: {
-    eyebrow: 'SIPAT / PRICING',
-    title: 'Access options are being finalized.',
-    description: 'Compare the two planned ways to access SIPAT for personal research or an organization.',
-    summary: {
-      icon: 'person',
-      title: 'Commercial terms pending',
-      text: 'Prices, billing terms and plan inclusions will be published after approval.',
-    },
-    actions: [
-      { label: 'Institutional access', href: '/partnerships/' },
-      { label: 'Explore the product', href: '/product/' },
-    ],
-    sectionLabel: 'Access categories',
-    sectionTitle: 'Individual and institutional access',
-    items: [
-      { icon: 'person', title: 'Individual subscription', status: 'Details pending', text: 'Intended for personal access to available SIPAT research features. Price, billing terms and included features are not yet published.' },
-      { icon: 'graduation', title: 'Institutional subscription', status: 'Details pending', text: 'Intended for academies, communities and institutions. Licensing terms, seat options, price and included features are not yet published.' },
-    ],
-    destination: { key: 'subscriptionPlans', label: 'View subscription plans' },
-    closingTitle: 'Exploring access for a group or institution?',
-    closingText: 'Review the partnership categories while official plan and inquiry details are being finalized.',
-    closingAction: { label: 'Explore partnerships', href: '/partnerships/' },
-  },
-  partnerships: {
-    eyebrow: 'SIPAT / PARTNERSHIPS',
-    title: 'Build financial understanding together.',
-    description: 'SIPAT is exploring how structured market research and explainable financial intelligence may support educational and institutional contexts.',
-    actions: [
-      { label: 'View access options', href: '/pricing/' },
-      { label: 'Explore the product', href: '/product/' },
-    ],
-    sectionLabel: 'Potential collaboration areas',
-    sectionTitle: 'Potential collaborators',
-    sectionDescription: 'SIPAT is considering how each group could use structured market research. Program terms are pending.',
-    items: [
-      { icon: 'graduation', title: 'Academies and schools', text: 'Explore possible educational use of structured market information and explainable research concepts.' },
-      { icon: 'eye', title: 'Financial literacy organizations', text: 'Consider ways to support conversations about market context, research and informed decision-making.' },
-      { icon: 'bars', title: 'Trading communities', text: 'Explore shared learning around analytical factors and multi-dimensional market research.' },
-      { icon: 'database', title: 'Institutions', text: 'Discuss potential institutional access needs, subject to confirmed product capabilities and licensing terms.' },
-    ],
-    noteLabel: 'Inquiry details pending',
-    note: 'An official partnership inquiry channel is pending.',
-    destination: { key: 'partnership', label: 'Inquire about partnerships' },
-    closingTitle: 'Need to understand the access options first?',
-    closingText: 'Review the planned individual and institutional categories; final terms are still pending.',
-    closingAction: { label: 'View access options', href: '/pricing/' },
-  },
+export const analyticalFactors = [
+  { icon: 'bars', title: 'Fundamental', text: 'Study the economic conditions and policy expectations that can affect currencies and other assets.' },
+  { icon: 'trend', title: 'Technical', text: 'Review price behavior, trends and market structure.' },
+  { icon: 'database', title: 'Institutional', text: 'Consider how positioning among institutions may influence market context.' },
+  { icon: 'eye', title: 'Sentiment', text: 'Look at market attitudes and consider where participants broadly agree or disagree.' },
+  { icon: 'candlesticks', title: 'Economic context', text: 'Use inflation, growth, employment releases and central bank decisions to understand the conditions behind market moves.' },
+]
+
+export const researchCapabilities = [
+  { title: 'Dashboard and scanner', text: 'Browse assets and identify markets for closer research.' },
+  { title: 'Asset scorecards and historical scores', text: 'Inspect which factors contribute to an assessment and compare how those inputs change over time.' },
+  { title: 'Currency strength', text: 'Compare relative strength across currencies before looking more closely at individual pairs.' },
+  { title: 'Economic calendar and central bank intelligence', text: 'Put scheduled releases and policy decisions in context.' },
+]
+
+export const marketDescriptions = {
+  equities: 'Local and global listed stocks.',
+  indices: 'Benchmarks that track groups of assets across global markets.',
+  commodities: 'Gold, oil, metals and other commodity markets.',
+  crypto: 'Major digital assets.',
 }
+
+export const workflowDetails = [
+  'Bring together market information, economic releases and positioning data. Review the source and timing of each input before using it.',
+  'Apply defined analytical rules to fundamental, technical, institutional and sentiment inputs. Economic releases and central bank policy help put their effects in context.',
+  'Show the factors contributing to an assessment. AI can help explain why drivers reinforce each other or point in different directions.',
+  'Review the evidence, weigh conflicting factors and account for missing information. Use the resulting context to inform your own decisions.',
+]
+
+export const collaborationAreas = [
+  { icon: 'graduation', title: 'Educational institutions', text: 'Incorporate examples of structured market research into finance and trading education.' },
+  { icon: 'eye', title: 'Financial literacy organizations', text: 'Use explainable analysis to teach people how to weigh evidence and recognize uncertainty.' },
+  { icon: 'bars', title: 'Trading communities', text: 'Explore shared research routines for discussing market factors and testing assumptions.' },
+  { icon: 'database', title: 'Institutional partners', text: 'Explore whether licensed research access would fit the needs of a team or its members.' },
+]

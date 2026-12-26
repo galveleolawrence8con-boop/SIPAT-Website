@@ -183,7 +183,7 @@ async function expectLayoutToFit(page, label) {
   const overflow = await page.evaluate(() => {
       if (document.documentElement.scrollWidth > window.innerWidth) return ['document']
 
-      return [...document.querySelectorAll('h1, h2:not(.sr-only), h3, .market-item, .action, .device-preview, .detail-card, .nav-link-row')]
+      return [...document.querySelectorAll('h1, h2:not(.sr-only), h3, .market-item, .action, .device-preview, .editorial-list li, .method-steps li, .access-options article, .nav-link-row')]
         .filter((element) => {
           const bounds = element.getBoundingClientRect()
           return bounds.width > 0 && (bounds.left < -1 || bounds.right > window.innerWidth + 1 ||
@@ -208,11 +208,11 @@ for (const viewport of viewports) {
 }
 
 const publicRoutes = [
-  { path: '/product/', title: 'See the factors behind the market.', cards: 4 },
-  { path: '/markets/', title: 'A roadmap for multi-asset market intelligence.', cards: 5 },
-  { path: '/how-it-works/', title: 'From raw data to clearer understanding.', cards: 4 },
-  { path: '/pricing/', title: 'Access options are being finalized.', cards: 2 },
-  { path: '/partnerships/', title: 'Build financial understanding together.', cards: 4 },
+  { path: '/product/', title: 'See the factors behind the market.', label: 'Product', section: 'Five perspectives on a market' },
+  { path: '/markets/', title: 'A roadmap for multi-asset market intelligence.', label: 'Markets', section: 'Expansion roadmap' },
+  { path: '/how-it-works/', title: 'From raw data to clearer understanding.', label: 'How It Works', section: 'The intelligence workflow' },
+  { path: '/pricing/', title: 'Access options are being finalized.', label: 'Pricing', section: 'Compare access options' },
+  { path: '/partnerships/', title: 'Build financial understanding together.', label: 'Partnerships', section: 'Who SIPAT could work with' },
 ]
 
 for (const route of publicRoutes) {
@@ -223,7 +223,8 @@ for (const route of publicRoutes) {
     const response = await page.goto(route.path)
     expect(response?.ok()).toBe(true)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(route.title)
-    await expect(page.locator('.detail-card-grid .detail-card')).toHaveCount(route.cards)
+    await expect(page).toHaveTitle(new RegExp(`^${route.label} \\| SIPAT`))
+    await expect(page.getByRole('region', { name: route.section })).toBeVisible()
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow')
     await expect(page.getByRole('contentinfo')).toBeVisible()
 
@@ -286,6 +287,31 @@ test('supports touch navigation and preserves enlarged-text reflow', async ({ br
   } finally {
     await page.close()
   }
+})
+
+test('focuses market targets from the index and footer and on history traversal', async ({ page }) => {
+  await page.goto('/markets/')
+  const index = page.getByRole('navigation', { name: 'Jump to a market' })
+  await index.getByRole('link', { name: 'Equities' }).click()
+  await expect(page.locator('#equities')).toBeFocused()
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Crypto' }).click()
+  await expect(page.locator('#crypto')).toBeFocused()
+  await page.goBack()
+  await expect(page.locator('#equities')).toBeFocused()
+  await page.goForward()
+  await expect(page.locator('#crypto')).toBeFocused()
+  await page.reload()
+  await expect(page.locator('#crypto')).toBeFocused()
+})
+
+test('presents confirmed navigation and clearly states pending commercial actions', async ({ page }) => {
+  await page.goto('/pricing/')
+  await expect(page.getByRole('link', { name: 'View subscription plans' })).toHaveAttribute('aria-disabled', 'true')
+  await expect(page.getByRole('link', { name: 'View subscription plans' })).toHaveAccessibleDescription(/after approval/)
+  await page.getByRole('link', { name: 'Institutional access', exact: true }).click()
+  await expect(page).toHaveURL(/\/partnerships\/$/)
+  await expect(page.getByRole('link', { name: 'Inquire about partnerships' })).toHaveAttribute('aria-disabled', 'true')
+  await expect(page.getByRole('link', { name: 'Get Started' })).toHaveAttribute('aria-disabled', 'true')
 })
 
 test('connects the homepage to market, access, and product information', async ({ page }) => {
