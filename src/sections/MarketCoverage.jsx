@@ -1,4 +1,5 @@
 import Icon from '../components/ui/Icon.jsx'
+import { links } from '../config/site.js'
 import { markets } from '../content/homepage.js'
 
 export default function MarketCoverage() {
@@ -9,8 +10,10 @@ export default function MarketCoverage() {
         <ul className="market-grid" role="list">
           {markets.map(({ id, icon, title, detail }) => (
             <li className="market-item" id={id} key={id} tabIndex={-1}>
-              <Icon name={icon} />
-              <div><h3>{title}</h3><p>{detail}</p></div>
+              <a href={`${links.markets.href}#${id}`}>
+                <Icon name={icon} />
+                <div><h3>{title}</h3><p>{detail}</p></div>
+              </a>
             </li>
           ))}
         </ul>

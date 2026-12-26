@@ -32,6 +32,17 @@ a.action--primary:hover { background: #D1FF73; }
 a.action--play:hover { color: var(--lime); }
 .action--text { padding-inline: .45rem; }
 a.action--text:hover { color: var(--lime); }
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: var(--control-height);
+  color: var(--soft-green);
+  font-size: .9375rem;
+  text-underline-offset: .22em;
+}
+.section-link svg { width: 1em; height: 1em; flex: none; }
+.section-link:is(:hover, :focus-visible) { color: var(--lime); text-decoration: underline; }
 .action[aria-disabled='true'] {
   color: var(--muted);
   border-color: var(--line);
@@ -114,7 +125,7 @@ a.action--text:hover { color: var(--lime); }
 .nav-account-status { color: var(--muted); font-size: .875rem; }
 
 .site-footer {
-  padding-block: clamp(2.25rem, 3.9vw, 3.75rem) 1.5rem;
+  padding-block: clamp(2.1rem, 3.4vw, 3.25rem) 1.35rem;
   background: var(--dark);
   border-top: 1px solid var(--line);
 }
@@ -128,7 +139,6 @@ a.action--text:hover { color: var(--lime); }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
 
 @media (min-width: 62rem) {
-  .navbar { padding-inline: .65rem; }
   .navbar .action--primary { min-height: 2.1rem; padding-block: .35rem; }
 
   .nav-submenu {

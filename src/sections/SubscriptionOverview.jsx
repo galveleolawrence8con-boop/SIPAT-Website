@@ -1,7 +1,7 @@
 import ActionLink from '../components/ui/ActionLink.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
-import { site } from '../config/site.js'
+import { links, site } from '../config/site.js'
 import { subscriptions } from '../content/homepage.js'
 
 export default function SubscriptionOverview() {
@@ -26,8 +26,10 @@ export default function SubscriptionOverview() {
                   <div>
                     <h3>{title}</h3>
                     <p>{text}</p>
-                    {institutional && partnership && (
-                      <ActionLink href={partnership} variant="text">Inquire about partnerships</ActionLink>
+                    {institutional && (
+                      <a className="section-link" href={partnership || links.partnerships.href}>
+                        {partnership ? 'Inquire about partnerships' : 'Explore partnerships'} <Icon name="arrow" />
+                      </a>
                     )}
                   </div>
                 </article>
@@ -35,8 +37,10 @@ export default function SubscriptionOverview() {
             })}
           </div>
           <div className="plans-cta">
-            <ActionLink href={subscriptionPlans} icon="arrow" describedBy="plans-status">View Subscription Plans</ActionLink>
-            {!subscriptionPlans && <p id="plans-status" className="pending-note">Subscription plan details are pending.</p>}
+            <ActionLink href={subscriptionPlans || links.subscriptions.href} icon="arrow">
+              {subscriptionPlans ? 'View Subscription Plans' : 'Compare access options'}
+            </ActionLink>
+            {!subscriptionPlans && <p className="pending-note">Pricing and commercial terms are pending approval.</p>}
           </div>
         </div>
       </div>
