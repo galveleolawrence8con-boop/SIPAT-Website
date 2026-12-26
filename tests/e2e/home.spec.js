@@ -19,7 +19,7 @@ const test = base.extend({
 
 const sections = ['top', 'markets', 'product', 'how-it-works', 'customers', 'subscriptions']
 
-test('loads the homepage sections, transparent logo, favicon, and hero', async ({ page, request }) => {
+test('loads the homepage sections, transparent logo, favicon, and artwork', async ({ page, request }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('See What Matters.')
   await expect(page.getByRole('contentinfo')).toBeVisible()
@@ -31,6 +31,10 @@ test('loads the homepage sections, transparent logo, favicon, and hero', async (
   const logo = page.getByRole('banner').getByRole('link', { name: 'SIPAT home' }).locator('img')
   const hero = page.locator('#top img')
   await expect.poll(() => hero.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true)
+  const showcase = page.locator('#product figure').getByRole('img', { name: /illustrative EUR\/USD/ })
+  await showcase.scrollIntoViewIfNeeded()
+  await expect.poll(() => showcase.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true)
+  await expect(page.locator('#product figcaption')).toHaveText('Illustrative product visualization. Not live market data.')
 
   const transparentLogo = await logo.evaluate(async (image) => {
     await image.decode()
@@ -132,31 +136,35 @@ test('keeps Markets current on direct HTML and section visits', async ({ page })
 })
 
 const viewports = [
-  ...[320, 360, 390, 430, 640, 768, 820, 1024, 1280, 1440, 1920, 2560, 3440].map((width) =>
+  ...[320, 360, 375, 390, 414, 430, 640, 768, 820, 1024, 1180, 1280, 1366, 1440, 1536, 1920, 2560, 3440].map((width) =>
     ({ width, height: 900 })),
   { width: 844, height: 390 },
   { width: 1180, height: 820 },
+  { width: 1024, height: 540 },
 ]
 
-for (const viewport of viewports) {
-  test(`fits the homepage at ${viewport.width} × ${viewport.height}`, async ({ page }) => {
-    await page.setViewportSize(viewport)
-    await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await page.evaluate(() => document.fonts.ready)
-
-    const overflow = await page.evaluate(() => {
+async function expectLayoutToFit(page, label) {
+  await page.evaluate(() => document.fonts.ready)
+  const overflow = await page.evaluate(() => {
       if (document.documentElement.scrollWidth > window.innerWidth) return ['document']
 
-      return [...document.querySelectorAll('h1, h2:not(.sr-only), h3, .market-item, .action, .device-preview')]
+      return [...document.querySelectorAll('h1, h2:not(.sr-only), h3, .market-item, .action, .device-preview, .detail-card, .nav-link-row')]
         .filter((element) => {
           const bounds = element.getBoundingClientRect()
           return bounds.width > 0 && (bounds.left < -1 || bounds.right > window.innerWidth + 1 ||
             element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 2)
         })
         .map((element) => element.textContent.trim())
-    })
-    expect(overflow).toEqual([])
+  })
+  expect(overflow, label).toEqual([])
+}
+
+for (const viewport of viewports) {
+  test(`fits the homepage at ${viewport.width} × ${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expectLayoutToFit(page, '/')
 
     const mobileToggle = page.getByRole('button', { name: 'Menu', exact: true })
     if (viewport.width < 992) await expect(mobileToggle).toBeVisible()
@@ -173,7 +181,10 @@ const publicRoutes = [
 ]
 
 for (const route of publicRoutes) {
-  test(`loads and refreshes ${route.path} as a standalone page`, async ({ page }) => {
+  test(`loads and refreshes ${route.path} as a standalone page`, async ({ page, request }) => {
+    const entry = await request.get(`${route.path}index.html`)
+    expect(entry.ok()).toBe(true)
+    expect(await entry.text()).not.toContain('<title>SIPAT — See What Matters | Financial Market Intelligence</title>')
     const response = await page.goto(route.path)
     expect(response?.ok()).toBe(true)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(route.title)
@@ -184,4 +195,78 @@ for (const route of publicRoutes) {
     await page.reload()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(route.title)
   })
+
+  test(`fits every viewport on ${route.path}`, async ({ page }) => {
+    test.setTimeout(60_000)
+    await page.goto(route.path)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(route.title)
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport)
+      await expectLayoutToFit(page, `${route.path} at ${viewport.width} × ${viewport.height}`)
+    }
+  })
 }
+
+for (const [label, width, scale, candidate] of [
+  ['mobile', 390, 1, 'mobile-420'],
+  ['high density mobile', 390, 2, 'mobile-840'],
+  ['laptop', 1440, 1, '1200'],
+]) {
+  test(`preloads one correct hero candidate on ${label}`, async ({ browser }) => {
+    const page = await browser.newPage({ viewport: { width, height: 850 }, deviceScaleFactor: scale })
+    try {
+      await page.goto('/')
+      const hero = page.locator('.hero-media img')
+      const current = await hero.evaluate(async (image) => {
+        await image.decode()
+        return image.currentSrc
+      })
+      expect(current).toContain(`hero-research-${candidate}-`)
+      const requests = await page.evaluate(() => performance.getEntriesByType('resource')
+        .map((entry) => entry.name).filter((url) => url.includes('hero-research-')))
+      expect(requests).toEqual([current])
+    } finally {
+      await page.close()
+    }
+  })
+}
+
+test('supports touch navigation and preserves enlarged-text reflow', async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true })
+  try {
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Menu' }).tap()
+    await page.getByRole('button', { name: 'Markets links' }).tap()
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Forex' }).tap()
+    await expect(page).toHaveURL(/\/markets\/#forex$/)
+    await expect(page.locator('#forex')).toBeFocused()
+
+    await page.setViewportSize({ width: 632, height: 402 })
+    for (const path of ['/', ...publicRoutes.map((route) => route.path)]) {
+      await page.goto(path)
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+      await expectLayoutToFit(page, path)
+    }
+  } finally {
+    await page.close()
+  }
+})
+
+test('connects the homepage to market, access, and product information', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('#commodities').getByRole('link').click()
+  await expect(page).toHaveURL(/\/markets\/#commodities$/)
+  await expect(page.locator('#commodities')).toBeFocused()
+  await page.goBack()
+  await page.getByRole('link', { name: 'Compare access options' }).click()
+  await expect(page).toHaveURL(/\/pricing\/$/)
+  await page.getByRole('link', { name: 'Institutional access' }).click()
+  await expect(page).toHaveURL(/\/partnerships\/$/)
+  await page.getByRole('link', { name: 'Explore the product' }).click()
+  await expect(page).toHaveURL(/\/product\/$/)
+  const art = page.locator('.detail-hero figure img')
+  await expect(art).toHaveAttribute('loading', 'eager')
+  await expect.poll(() => art.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true)
+  await expect(page.getByRole('link', { name: 'Sign In' })).toHaveAttribute('aria-disabled', 'true')
+})

@@ -59,6 +59,11 @@
 .detail-card-copy > p:last-child { margin-top: .45rem; color: var(--muted); line-height: 1.55; }
 .detail-status { margin-bottom: .4rem; color: var(--soft-green); font-size: .875rem; }
 
+.detail-page--product .detail-card-grid,
+.detail-page--partnerships .detail-card-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .detail-page--markets .detail-card-grid { grid-template-columns: 1fr; gap: 0; border-bottom: 1px solid var(--line); }
 .detail-page--markets .detail-card {
   border: 0;
@@ -116,6 +121,8 @@
   .detail-page--workflow .detail-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 42rem) {
+  .detail-page--product .detail-card-grid,
+  .detail-page--partnerships .detail-card-grid,
   .detail-page--workflow .detail-card-grid,
   .detail-note,
   .detail-page--markets .detail-card-copy { grid-template-columns: 1fr; }
