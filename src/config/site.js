@@ -25,9 +25,11 @@ export const links = {
   partnerships: { label: 'Partnerships', href: '/partnerships/' },
 }
 
+export const marketLinks = markets.map(({ id, title }) => ({ label: title, href: `${links.markets.href}#${id}` }))
+
 export const primaryLinks = [
   { ...links.product, submenu: [links.workflow, links.customers] },
-  { ...links.markets, submenu: markets.map(({ id, title }) => ({ label: title, href: `/markets/#${id}` })) },
+  { ...links.markets, submenu: marketLinks },
   links.workflow,
   links.subscriptions,
   links.partnerships,

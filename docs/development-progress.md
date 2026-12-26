@@ -47,6 +47,26 @@ Fetched `origin/main` and audited the existing six routes, both project guides, 
 
 See the [QA checklist](qa-checklist.md) for verified measurements and visual evidence.
 
+## Six-route UI and content refinement
+
+This pass started from `f4d28f2`, synchronized with `origin/main`. The site was reviewed at five screen widths against the official mockup, Product Familiarization Guide and SIPAT Main project reports.
+
+| Checkpoint | Result | Verification |
+| --- | --- | --- |
+| Shared layout, navigation and Home | Refined the responsive hero, kept the supplied photo and device artwork, added dedicated product and workflow links, identified Forex as the initial focus, and improved mobile menu and fragment focus. | `ba32580` pushed to `main`. [Website quality](https://github.com/galveleolawrence8con-boop/SIPAT-Website/actions/runs/51940698354) passed. |
+| Informational routes | Built a five-factor research explanation on Product, a Forex-first market index and roadmap, an ordered workflow with an EUR/USD example, an access comparison, and a partnerships overview with an availability state for inquiries. | `2ab864a` pushed to `main`. [Website quality](https://github.com/galveleolawrence8con-boop/SIPAT-Website/actions/runs/51941297188) passed. |
+| Asset and quality review | Encoded the wordmark as lossless WebP, expanded the responsive and access regressions, and reviewed static metadata and release dependencies. | See the [current QA checklist](qa-checklist.md) and local preview evidence. |
+
+### Files changed in this pass
+
+| Area | Files |
+| --- | --- |
+| Shared navigation and brand | `src/components/layout/{Navbar,Footer}.jsx`, `src/components/layout/useFragmentFocus.js`, `src/components/ui/BrandLogo.jsx`, `src/config/site.js`, `src/assets/branding/sipat-logo.webp` (replaces the PNG) |
+| Homepage | `src/pages/Home.jsx`, `src/content/homepage.js`, `src/sections/{MarketCoverage,ProductShowcase,IntelligenceWorkflow,CustomerSegments,SubscriptionOverview}.jsx` |
+| Informational routes | `src/pages/{ContentPage,Product,Markets,HowItWorks,Pricing,Partnerships}.jsx`, `src/content/pages.js` |
+| Styles | `src/styles/{tokens,global,components,sections,pages}.css` |
+| Regression tests and documentation | `tests/e2e/home.spec.js`, `docs/{architecture,asset-inventory,development-progress,launch-requirements,qa-checklist}.md` |
+
 ## Release dependencies
 
 The supplied generated hero photograph and device concept are integrated for review. Confirm permission for public use, and obtain approved operational screenshots and a social sharing image for launch.

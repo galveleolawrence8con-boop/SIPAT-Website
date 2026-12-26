@@ -1,9 +1,9 @@
-import { memberLinks, links, primaryLinks, site } from '../../config/site.js'
+import { links, marketLinks, memberLinks, site } from '../../config/site.js'
 import BrandLogo from '../ui/BrandLogo.jsx'
 
 const footerGroups = [
   { title: 'Explore', items: [links.product, links.markets, links.workflow] },
-  { title: 'Markets', items: primaryLinks.find(({ href }) => href === links.markets.href).submenu },
+  { title: 'Markets', items: marketLinks },
   { title: 'Access & company', items: [links.subscriptions, links.partnerships, links.customers, ...memberLinks,
     { label: 'Contact', href: site.destinations.contact },
     { label: 'Support', href: site.destinations.support }, ...site.destinations.socials] },

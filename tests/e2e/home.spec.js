@@ -267,6 +267,40 @@ for (const [label, width, scale, candidate] of [
   })
 }
 
+test('loads one prioritized device image on Product', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/product/')
+  const art = page.locator('.detail-hero figure img')
+  await expect(art).toHaveAttribute('fetchpriority', 'high')
+  const current = await art.evaluate(async (image) => {
+    await image.decode()
+    return image.currentSrc
+  })
+  expect(current).toContain('product-showcase-640-')
+  const candidates = await page.evaluate(() => performance.getEntriesByType('resource')
+    .map((entry) => entry.name).filter((url) => url.includes('product-showcase-')))
+  expect(candidates).toEqual([current])
+})
+
+test('keeps the short landscape menu usable with reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.goto('/')
+  const menu = page.getByRole('button', { name: 'Menu', exact: true })
+  await menu.focus()
+  await page.keyboard.press('Enter')
+  const panel = page.locator('#primary-menu')
+  await expect(panel).toHaveCSS('transition-duration', '0s')
+  await expect(page.locator('.hero-copy')).toHaveCSS('animation-name', 'none')
+  await expect(page.locator('html')).toHaveCSS('overflow-y', 'hidden')
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Markets links' }).click()
+  await panel.getByRole('link', { name: 'Crypto', exact: true }).focus()
+  await expect(panel.getByRole('link', { name: 'Crypto', exact: true })).toBeInViewport()
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeFocused()
+  await expect(page.locator('html')).not.toHaveCSS('overflow-y', 'hidden')
+})
+
 test('supports touch navigation and preserves enlarged-text reflow', async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true })
   try {
@@ -311,6 +345,7 @@ test('presents confirmed navigation and clearly states pending commercial action
   await page.getByRole('link', { name: 'Institutional access', exact: true }).click()
   await expect(page).toHaveURL(/\/partnerships\/$/)
   await expect(page.getByRole('link', { name: 'Inquire about partnerships' })).toHaveAttribute('aria-disabled', 'true')
+  await expect(page.getByRole('link', { name: 'Inquire about partnerships' })).toHaveAccessibleDescription(/once it is available/)
   await expect(page.getByRole('link', { name: 'Get Started' })).toHaveAttribute('aria-disabled', 'true')
 })
 

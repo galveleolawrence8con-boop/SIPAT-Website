@@ -1,6 +1,41 @@
 # SIPAT quality assessment
 
-## Comprehensive refinement
+## Current six-route refinement
+
+| Check | Result |
+| --- | --- |
+| Baseline | `f4d28f2` matched `origin/main`. All 41 existing Playwright tests passed before editing. |
+| Runtime | Node.js 22.24.0 and npm 10.9.9. `npm ci` installed the locked dependencies. The lockfile is unchanged. |
+| Lint and build | `npm run lint` and `npm run build` passed. The six static HTML entries were present. The shared JavaScript entry is 249.60 kB (77.04 kB gzip), and CSS is 22.31 kB (5.42 kB gzip). |
+| App entry points | `npm run dev` served the Vite app. `npm run preview` served the production build at `http://127.0.0.1:4192/`. |
+| Chromium regression | All 48 Playwright tests passed. Coverage includes six routes, direct HTML loads and refreshes, menu and keyboard focus, legacy and market fragments, history, touch, reduced motion, enlarged text, image selection, and unavailable external actions. |
+
+### Visual and accessibility checks
+
+Chrome 159, Edge 159, Firefox 157 and Playwright WebKit 27.2 each checked all six routes at 28 viewport sizes. This includes the 18 requested widths from 320 to 3440 CSS pixels, plus short laptop heights, landscape phone and tablet sizes, and intermediate widths around the 991/992px menu switch. The matrix checked browser, console and HTTP errors as well as page and component overflow. Screenshots were reviewed for crop, spacing and legibility.
+
+The keyboard regressions verify disclosure and menu dismissal, focus restoration when changing layout, and focus on the correct fragment after refresh and history navigation. The short landscape menu can scroll independently in reduced-motion mode. Browser automation checked visible focus, skip navigation and heading semantics. Playwright WebKit used explicit skip-link focus because its default Tab behavior skipped links. At actual 200% Chromium zoom, the viewport went from 1264 × 805 to 632 × 402 CSS pixels. All six routes fit at that zoom with their usual text and with a 200% root font size. Physical devices, native Safari and a manual screen-reader session remain pending.
+
+Full-page Chromium screenshots of all six routes at 390, 768, 1024, 1440 and 3440px are in `output/playwright/refinement-before/` and `output/playwright/refinement-after/`. The five comparison sheets are `output/playwright/refinement-comparison-{390,768,1024,1440,3440}.jpg`. The sets contain 30 baseline and 30 revised captures. These review files stay local.
+
+### Loading and search readiness
+
+Home chooses one prioritized hero candidate per viewport and pixel density. Product preloads one responsive device image. The same image remains lazy-loaded on Home. The official wordmark dropped from 76,960 to 61,930 bytes with pixel-identical lossless encoding. The favicon and public metadata resolved on all six routes.
+
+Lighthouse 13.9.1 ran against the local Chrome preview using mobile and desktop profiles. All 12 reports scored 100 for Performance, Accessibility and Best Practices, and 66 for SEO. The crawlability audit reflects the review-only `noindex, nofollow` directive. The separate Agentic Browsing category scored 50 with no `llms.txt` or ARD schema. The JSON reports are in `output/playwright/refinement-after/`.
+
+| Route | Mobile LCP | Desktop LCP | Mobile CLS | Desktop CLS |
+| --- | ---: | ---: | ---: | ---: |
+| Home | 1.50 s | 0.32 s | 0.000 | 0.001 |
+| Product | 1.43 s | 0.34 s | 0.001 | 0.006 |
+| Markets | 0.75 s | 0.32 s | 0.000 | 0.000 |
+| How It Works | 0.75 s | 0.20 s | 0.000 | 0.000 |
+| Pricing | 0.75 s | 0.20 s | 0.004 | 0.030 |
+| Partnerships | 0.75 s | 0.20 s | 0.001 | 0.000 |
+
+These are local lab results. Confirm production hosting, public-use artwork, the social share image and external destinations before enabling indexing. See the [launch requirements](launch-requirements.md).
+
+## Previous comprehensive refinement
 
 | Check | Result |
 | --- | --- |

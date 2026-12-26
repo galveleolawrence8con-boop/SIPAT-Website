@@ -175,7 +175,7 @@ a.action--text:hover { color: var(--lime); }
   }
 }
 
-@media (max-width: 61.999rem) {
+@media (width < 62rem) {
   :root { --header-height: 4rem; }
 
   html:has(.nav-menu[data-open='true']) { overflow-y: hidden; }

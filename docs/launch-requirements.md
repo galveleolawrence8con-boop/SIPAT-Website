@@ -26,4 +26,4 @@ Use [Asset inventory](asset-inventory.md) to track replacements and approvals. K
 - Run the [automated site checks](running-commands.md) and verify all six deployed routes, approved images, anchors and the Member System handoff.
 - Confirm the final canonical URL and absolute social share image URL. Verify Open Graph and social metadata. Generate a sitemap if required for the chosen host.
 - Remove review-only `noindex, nofollow` when the public release is approved. Verify the live page and host-root crawler instructions.
-- Confirm the production build contains only cleared assets. Exercise keyboard navigation, check mobile layouts and run the final browser and SEO checks on the host.
+- Confirm the production build contains only cleared assets. Exercise keyboard navigation and run a screen-reader pass. Verify mobile layouts on physical devices and native Safari, then run the final browser and SEO checks on the host.
