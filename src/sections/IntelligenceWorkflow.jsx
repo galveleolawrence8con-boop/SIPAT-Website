@@ -1,5 +1,6 @@
 import Icon from '../components/ui/Icon.jsx'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
+import { links } from '../config/site.js'
 import { workflow } from '../content/homepage.js'
 
 export default function IntelligenceWorkflow() {
@@ -18,6 +19,11 @@ export default function IntelligenceWorkflow() {
             </li>
           ))}
         </ol>
+        <div className="workflow-next">
+          <a className="section-link preview-link" href={links.workflow.href}>
+            Explore the methodology <Icon name="arrow" />
+          </a>
+        </div>
       </div>
     </section>
   )

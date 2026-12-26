@@ -3,6 +3,7 @@ import { legacySections, memberLinks, primaryLinks, publicPagePath } from '../..
 import ActionLink from '../ui/ActionLink.jsx'
 import BrandLogo from '../ui/BrandLogo.jsx'
 import Icon from '../ui/Icon.jsx'
+import { fragmentTarget } from './useFragmentFocus.js'
 
 const readLocation = () => {
   const { pathname, hash } = window.location
@@ -20,6 +21,7 @@ export default function Navbar() {
   const toggle = useRef(null)
   const disclosure = useRef(null)
   const header = useRef(null)
+  const focusedControl = useRef(null)
 
   useEffect(() => {
     const updateHash = () => setActive(readLocation())
@@ -30,6 +32,12 @@ export default function Navbar() {
   useEffect(() => {
     const breakpoint = window.matchMedia(desktopQuery)
     function updateLayout({ matches }) {
+      const focused = focusedControl.current
+      if (matches && focused === toggle.current) {
+        header.current.querySelector('.nav-link-row > a')?.focus({ preventScroll: true })
+      } else if (!matches && focused?.closest('.nav-menu')) {
+        toggle.current?.focus({ preventScroll: true })
+      }
       setDesktop(matches)
       setOpen(false)
       setExpanded(null)
@@ -65,7 +73,7 @@ export default function Navbar() {
     const destination = new URL(event.currentTarget.href)
     if (destination.origin === window.location.origin &&
       publicPagePath(destination.pathname) === currentPage && destination.hash) {
-      document.getElementById(destination.hash.slice(1))?.focus({ preventScroll: true })
+      fragmentTarget(destination)?.focus({ preventScroll: true })
     } else if (open) {
       toggle.current?.focus({ preventScroll: true })
     }
@@ -89,6 +97,7 @@ export default function Navbar() {
   function handleBlur(event) {
     const next = event.relatedTarget
     if (!next) return
+    if (!event.currentTarget.contains(next)) focusedControl.current = null
 
     if (open && !event.currentTarget.contains(next)) setOpen(false)
     if (expanded && !disclosure.current?.closest('li').contains(next)) setExpanded(null)
@@ -100,7 +109,8 @@ export default function Navbar() {
   }
 
   return (
-    <header className="site-header" ref={header} onKeyDown={handleKeyDown} onBlur={handleBlur}>
+    <header className="site-header" ref={header} onKeyDown={handleKeyDown} onBlur={handleBlur}
+      onFocus={(event) => { focusedControl.current = event.target }}>
       <nav className="container navbar" aria-label="Main navigation">
         <BrandLogo onClick={closeAfterNavigation} />
         <button ref={toggle} type="button" className="menu-toggle"

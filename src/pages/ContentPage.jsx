@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import useFragmentFocus from '../components/layout/useFragmentFocus.js'
 import ActionLink from '../components/ui/ActionLink.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import ProductVisual from '../components/ui/ProductVisual.jsx'
@@ -14,21 +14,14 @@ export default function ContentPage({ pageKey }) {
   const ItemList = isWorkflow ? 'ol' : 'ul'
   const destination = page.destination && site.destinations[page.destination.key]
 
-  useEffect(() => {
-    const hash = window.location.hash.slice(1)
-    const target = hash ? document.getElementById(hash) : null
-    if (target) {
-      target.scrollIntoView({ behavior: 'instant' })
-      target.focus({ preventScroll: true })
-    }
-  }, [])
+  useFragmentFocus()
 
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
       <main id="main-content" className={`detail-page detail-page--${pageKey}`} tabIndex={-1}>
-        <section className="detail-hero section-pad" id="top" aria-labelledby="detail-title">
+        <section className="detail-hero section-pad" id="top" aria-labelledby="detail-title" tabIndex={-1}>
           <div className="container detail-hero-grid">
             <div className="detail-hero-copy">
               <p className="section-label">{page.eyebrow}</p>

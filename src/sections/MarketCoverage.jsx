@@ -12,12 +12,15 @@ export default function MarketCoverage() {
             <li className="market-item" id={id} key={id} tabIndex={-1}>
               <a href={`${links.markets.href}#${id}`}>
                 <Icon name={icon} />
-                <div><h3>{title}</h3><p>{detail}</p></div>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{id === 'forex' ? 'Initial focus' : detail}</p>
+                </div>
               </a>
             </li>
           ))}
         </ul>
-        <p className="market-note">Forex is the initial focus. Other markets are part of the expansion roadmap.</p>
+        <p className="market-note">Equities, indices, commodities and crypto are on the expansion roadmap.</p>
       </div>
     </section>
   )

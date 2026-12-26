@@ -7,10 +7,10 @@ export const markets = [
 ]
 
 export const productCapabilities = [
-  'Multi-asset coverage roadmap',
+  'Forex market scanner',
   'Explainable analytical scores',
   'AI-assisted market insights',
-  'Market intelligence for informed research',
+  'Currency insights and research sources',
 ]
 
 export const workflow = [
@@ -27,6 +27,6 @@ export const customerSegments = [
 ]
 
 export const subscriptions = [
-  { id: 'individual', icon: 'person', title: 'Individual Subscription', text: 'Access available SIPAT research features for personal use.' },
-  { id: 'institutional', icon: 'graduation', title: 'Institutional Subscription', text: 'Licensed access for academies, communities and institutions.' },
+  { id: 'individual', icon: 'person', title: 'Individual access', text: 'For people researching markets independently.' },
+  { id: 'institutional', icon: 'graduation', title: 'Institutional access', text: 'For qualifying academies, communities and institutions.' },
 ]

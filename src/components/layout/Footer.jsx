@@ -1,12 +1,12 @@
-import { memberLinks, links, site } from '../../config/site.js'
+import { memberLinks, links, primaryLinks, site } from '../../config/site.js'
 import BrandLogo from '../ui/BrandLogo.jsx'
 
 const footerGroups = [
   { title: 'Explore', items: [links.product, links.markets, links.workflow] },
-  { title: 'Company', items: [links.customers, links.partnerships,
-    { label: 'Contact', href: site.destinations.contact }, ...site.destinations.socials] },
-  { title: 'Access', items: [links.subscriptions, ...memberLinks,
-    { label: 'Support', href: site.destinations.support }] },
+  { title: 'Markets', items: primaryLinks.find(({ href }) => href === links.markets.href).submenu },
+  { title: 'Access & company', items: [links.subscriptions, links.partnerships, links.customers, ...memberLinks,
+    { label: 'Contact', href: site.destinations.contact },
+    { label: 'Support', href: site.destinations.support }, ...site.destinations.socials] },
 ]
 
 export default function Footer() {
@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="footer-brand">
           <BrandLogo />
           <p className="footer-tagline">{site.tagline}</p>
-          <p>Explainable financial market intelligence from {site.owner}.</p>
+          <p>Explainable financial market intelligence.</p>
         </div>
         <nav className="footer-links" aria-label="Footer navigation">
           {footerGroups.map(({ title, items }) => (

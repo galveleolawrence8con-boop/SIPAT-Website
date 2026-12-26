@@ -102,6 +102,41 @@ test('opens, dismisses, and follows links in the mobile navigation', async ({ pa
   await expect(menu).toHaveAttribute('aria-expanded', 'false')
 })
 
+test('keeps keyboard focus in navigation when switching layouts', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const nav = page.getByRole('navigation', { name: 'Main navigation' })
+  const menu = nav.locator('button[aria-controls="primary-menu"]')
+  const product = nav.getByRole('link', { name: 'Product', exact: true })
+
+  await menu.focus()
+  await page.keyboard.press('Enter')
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await expect(product).toBeFocused()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(menu).toBeFocused()
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+})
+
+test('focuses homepage previews from legacy fragments and browser history', async ({ page }) => {
+  await page.goto('/#audience')
+  await expect(page.locator('#customers')).toBeFocused()
+  await page.locator('footer').getByRole('link', { name: 'SIPAT home' }).focus()
+  await page.evaluate(() => { window.location.hash = 'pricing' })
+  await expect(page.locator('#subscriptions')).toBeFocused()
+  await page.goBack()
+  await expect(page.locator('#customers')).toBeFocused()
+})
+
+test('links the product and workflow previews to their detail pages', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: "Explore SIPAT's research tools" }).click()
+  await expect(page).toHaveURL(/\/product\/$/)
+  await page.goBack()
+  await page.getByRole('link', { name: 'Explore the methodology' }).click()
+  await expect(page).toHaveURL(/\/how-it-works\/$/)
+})
+
 test('a direct product fragment stays below the sticky header after refresh', async ({ page }) => {
   async function expectProductInView() {
     await expect.poll(() => page.evaluate(() => {

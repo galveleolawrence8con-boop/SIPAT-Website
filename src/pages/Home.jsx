@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import useFragmentFocus from '../components/layout/useFragmentFocus.js'
 import Navbar from '../components/layout/Navbar.jsx'
 import Footer from '../components/layout/Footer.jsx'
 import Hero from '../sections/Hero.jsx'
@@ -9,11 +9,7 @@ import CustomerSegments from '../sections/CustomerSegments.jsx'
 import SubscriptionOverview from '../sections/SubscriptionOverview.jsx'
 
 export default function Home() {
-  useEffect(() => {
-    // A direct visit can request a fragment before React renders its target.
-    const target = document.getElementById(window.location.hash.slice(1))
-    target?.scrollIntoView({ behavior: 'instant' })
-  }, [])
+  useFragmentFocus()
 
   return (
     <>
