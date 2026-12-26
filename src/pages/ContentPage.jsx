@@ -1,13 +1,18 @@
 import { useEffect } from 'react'
 import ActionLink from '../components/ui/ActionLink.jsx'
 import Icon from '../components/ui/Icon.jsx'
+import ProductVisual from '../components/ui/ProductVisual.jsx'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
 import Footer from '../components/layout/Footer.jsx'
 import Navbar from '../components/layout/Navbar.jsx'
 import { routeContent } from '../content/pages.js'
+import { site } from '../config/site.js'
 
 export default function ContentPage({ pageKey }) {
   const page = routeContent[pageKey]
+  const isWorkflow = pageKey === 'workflow'
+  const ItemList = isWorkflow ? 'ol' : 'ul'
+  const destination = page.destination && site.destinations[page.destination.key]
 
   useEffect(() => {
     document.title = `${page.title} | SIPAT`
@@ -27,7 +32,7 @@ export default function ContentPage({ pageKey }) {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" className={`detail-page detail-page--${pageKey}`} tabIndex={-1}>
         <section className="detail-hero section-pad" id="top" aria-labelledby="detail-title">
           <div className="container detail-hero-grid">
             <div className="detail-hero-copy">
@@ -41,14 +46,16 @@ export default function ContentPage({ pageKey }) {
                 ))}
               </div>
             </div>
-            <aside className="detail-hero-panel" aria-label={page.panelLabel}>
-              <p className="section-label">{page.panelLabel}</p>
-              <h2>{page.panelTitle}</h2>
-              <p>{page.panelText}</p>
-              <ul className="detail-pill-row" role="list">
-                {page.pills.map((pill) => <li key={pill}>{pill}</li>)}
-              </ul>
-            </aside>
+            {pageKey === 'product' && (
+              <ProductVisual sizes="(min-width: 58rem) min(53vw, 50rem), min(90vw, 50rem)" />
+            )}
+            {page.summary && (
+              <aside className="detail-summary" aria-labelledby="detail-summary-title">
+                <Icon name={page.summary.icon} />
+                <h2 id="detail-summary-title">{page.summary.title}</h2>
+                <p>{page.summary.text}</p>
+              </aside>
+            )}
           </div>
         </section>
 
@@ -57,19 +64,21 @@ export default function ContentPage({ pageKey }) {
             <SectionHeading id="detail-content-title" label={page.sectionLabel} title={page.sectionTitle}>
               {page.sectionDescription}
             </SectionHeading>
-            <div className="detail-card-grid">
+            <ItemList className="detail-card-grid" role="list">
               {page.items.map(({ id, icon, title, text, status }, index) => (
-                <article className="detail-card" id={id} key={title} tabIndex={id ? -1 : undefined}>
-                  <div className="detail-card-top">
+                <li className="detail-card" id={id} key={title} tabIndex={id ? -1 : undefined}>
+                  <div className="detail-card-mark">
+                    {isWorkflow && <span className="detail-index">{String(index + 1).padStart(2, '0')}</span>}
                     <Icon name={icon} />
-                    <span className="detail-index">{String(index + 1).padStart(2, '0')}</span>
                   </div>
-                  {status && <p className="detail-status">{status}</p>}
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </article>
+                  <div className="detail-card-copy">
+                    {status && <p className="detail-status">{status}</p>}
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ItemList>
             {page.note && (
               <aside className="detail-note">
                 <p className="section-label">{page.noteLabel}</p>
@@ -82,11 +91,12 @@ export default function ContentPage({ pageKey }) {
         <section className="detail-cta section-pad" aria-labelledby="detail-cta-title">
           <div className="container detail-cta-inner">
             <div>
-              <p className="section-label">Continue exploring</p>
               <h2 id="detail-cta-title">{page.closingTitle}</h2>
               <p>{page.closingText}</p>
             </div>
-            <ActionLink href={page.closingAction.href} icon="arrow">{page.closingAction.label}</ActionLink>
+            <ActionLink href={destination || page.closingAction.href} icon="arrow">
+              {destination ? page.destination.label : page.closingAction.label}
+            </ActionLink>
           </div>
         </section>
       </main>
