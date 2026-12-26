@@ -1,30 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
-import { legacySections, memberLinks, primaryLinks } from '../../config/site.js'
+import { legacySections, memberLinks, primaryLinks, publicPagePath } from '../../config/site.js'
 import ActionLink from '../ui/ActionLink.jsx'
 import BrandLogo from '../ui/BrandLogo.jsx'
 import Icon from '../ui/Icon.jsx'
 
-const readHash = () => {
-  const path = window.location.pathname
-  if (path === '/' || path === '/index.html') {
-    const hash = legacySections[window.location.hash] ?? window.location.hash
-    return hash ? `/${hash}` : '/'
-  }
-  return `${path}${window.location.hash}`
+const readLocation = () => {
+  const { pathname, hash } = window.location
+  const path = publicPagePath(pathname)
+  return path + (path === '/' ? legacySections[hash] ?? hash : hash)
 }
 const desktopQuery = '(min-width: 62rem)'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [desktop, setDesktop] = useState(() => window.matchMedia(desktopQuery).matches)
-  const [active, setActive] = useState(readHash)
+  const [active, setActive] = useState(readLocation)
+  const currentPage = active.split('#')[0]
   const [expanded, setExpanded] = useState(null)
   const toggle = useRef(null)
   const disclosure = useRef(null)
   const header = useRef(null)
 
   useEffect(() => {
-    const updateHash = () => setActive(readHash())
+    const updateHash = () => setActive(readLocation())
     window.addEventListener('hashchange', updateHash)
     return () => window.removeEventListener('hashchange', updateHash)
   }, [])
@@ -64,9 +62,10 @@ export default function Navbar() {
   function closeAfterNavigation(event) {
     if ((!open && !expanded) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
 
-    const link = event.currentTarget
-    if (link.getAttribute('href').startsWith('#')) {
-      document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true })
+    const destination = new URL(event.currentTarget.href)
+    if (destination.origin === window.location.origin &&
+      publicPagePath(destination.pathname) === currentPage && destination.hash) {
+      document.getElementById(destination.hash.slice(1))?.focus({ preventScroll: true })
     } else if (open) {
       toggle.current?.focus({ preventScroll: true })
     }
@@ -118,7 +117,7 @@ export default function Navbar() {
               return (
                 <li className="nav-item" key={href}>
                   <div className="nav-link-row">
-                    <a href={href} aria-current={active === href ? 'page' : undefined}
+                    <a href={href} aria-current={currentPage === href ? 'page' : undefined}
                       data-current={submenu?.some((item) => item.href === active) || undefined}
                       onClick={closeAfterNavigation}>{label}</a>
                     {submenu && (

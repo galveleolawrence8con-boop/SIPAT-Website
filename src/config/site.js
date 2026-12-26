@@ -43,3 +43,7 @@ export const legacySections = {
   '#audience': '#customers',
   '#pricing': '#subscriptions',
 }
+
+export function publicPagePath(pathname) {
+  return pathname.replace(/(?:\/index\.html|\/+)+$/, '') + '/'
+}

@@ -115,6 +115,22 @@ test('a direct product fragment stays below the sticky header after refresh', as
   await expectProductInView()
 })
 
+test('keeps Markets current on direct HTML and section visits', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/markets/index.html#crypto')
+  const nav = page.getByRole('navigation', { name: 'Main navigation' })
+  await expect(nav.getByRole('link', { name: 'Markets', exact: true })).toHaveAttribute('aria-current', 'page')
+  await expect(page.locator('#crypto')).toBeFocused()
+
+  await nav.getByRole('button', { name: 'Markets links' }).click()
+  await expect(nav.getByRole('link', { name: 'Crypto', exact: true })).toHaveAttribute('aria-current', 'location')
+  await nav.getByRole('link', { name: 'Indices', exact: true }).click()
+  await expect(page).toHaveURL(/\/markets\/#indices$/)
+  await expect(page.locator('#indices')).toBeFocused()
+  await page.goBack()
+  await expect(page).toHaveURL(/\/markets\/index\.html#crypto$/)
+})
+
 const viewports = [
   ...[320, 360, 390, 430, 640, 768, 820, 1024, 1280, 1440, 1920, 2560, 3440].map((width) =>
     ({ width, height: 900 })),
