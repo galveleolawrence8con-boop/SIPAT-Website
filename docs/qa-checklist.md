@@ -1,6 +1,20 @@
 # SIPAT quality assessment
 
-## Current six-route refinement
+## UI refinement against `6953603`
+
+The Windows verification used Node.js 22.24.0, npm 10.9.9 and Playwright Chromium 156.0.8078.4. Lint and the six-entry Vite production build passed. All 58 Playwright tests passed, including the 48 existing regressions. The 10 additional cases in `tests/e2e/navigation.spec.js` cover primary route emphasis, pending account descriptions, dropdown focus, text enlargement, responsive link alignment and first-tap navigation.
+
+The local comparison gallery is `output/playwright/refined-6953603/comparison.html`. The after gallery is `output/playwright/refined-6953603/after/index.html`. It includes 42 full-page captures and 43 interaction and breakpoint captures. The six 844 × 390 landscape references came from the original build before rebuilding. They are stored separately from the 88 original screenshots in `output/playwright/baseline-6953603/`.
+
+All 10 source images matched the original hashes and the production output. The six pages retained their copy, disclaimers, fragment IDs, link destinations and unavailable actions. The responsive review used Chromium emulation. Physical devices, other browser engines and manual screen-reader testing remain unverified for this revision.
+
+## Open metadata issue on URLs without a trailing slash
+
+On the local Vite production preview, direct visits to `/product`, `/markets`, `/how-it-works`, `/pricing` and `/partnerships` return the Home HTML with HTTP 200. React renders the requested view, but the document retains Home metadata. The published links use trailing slashes and load the corresponding page metadata.
+
+Confirm the production host's behavior and agree on canonical redirects or entry point handling separately. This is distinct from DEF-03, where unknown paths display Home. Both routing decisions remain outside the visual refinement.
+
+## Previous six-route refinement
 
 | Check | Result |
 | --- | --- |

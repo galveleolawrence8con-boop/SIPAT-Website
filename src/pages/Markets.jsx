@@ -9,7 +9,8 @@ const [forex, ...roadmap] = markets
 
 export default function Markets() {
   return (
-    <ContentPage className="markets-page" label={links.markets.label} title="A roadmap for multi-asset market intelligence."
+    <ContentPage className="markets-page" label={links.markets.label}
+      title={<>A roadmap for <span>multi-asset</span> market intelligence.</>}
       description="SIPAT starts with currency research. The expansion roadmap sets out the other asset classes planned for the research workspace."
       introSide={
         <nav className="market-index" aria-label="Jump to a market">

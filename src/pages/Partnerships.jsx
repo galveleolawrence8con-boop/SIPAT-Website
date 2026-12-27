@@ -29,15 +29,13 @@ export default function Partnerships() {
       </section>
       <section className="section-pad partnership-contact" aria-labelledby="inquiry-title">
         <div className="container editorial-split">
-          <div>
-            <h2 id="inquiry-title">Partnership inquiries</h2>
-            <p className="section-description" id="inquiry-status">
+          <h2 id="inquiry-title">Partnership inquiries</h2>
+          <div className="inquiry-actions">
+            <p className="detail-note" id="inquiry-status">
               {inquiry ? 'Connect with SIPAT to discuss potential collaboration.' : 'SIPAT will share an official inquiry channel once it is available.'}
             </p>
-          </div>
-          <div className="inquiry-actions">
             <ActionLink href={inquiry} icon="arrow" describedBy="inquiry-status">Inquire about partnerships</ActionLink>
-            <a className="section-link" href={links.subscriptions.href}>View access options <Icon name="arrow" /></a>
+            <ActionLink href={links.subscriptions.href} icon="arrow" variant="secondary">View access options</ActionLink>
           </div>
         </div>
       </section>
