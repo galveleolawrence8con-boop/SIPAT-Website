@@ -13,11 +13,11 @@ export default function Product() {
       introAction={<ActionLink href="#analysis" icon="arrow">Explore the analytical factors</ActionLink>}
       introSide={<ProductVisual loading="eager" sizes="(min-width: 58rem) min(53vw, 50rem), min(90vw, 50rem)" />}>
       <section className="detail-band section-pad" id="analysis" aria-labelledby="analysis-title" tabIndex={-1}>
-        <div className="container editorial-split">
+        <div className="container">
           <SectionHeading id="analysis-title" title="Five perspectives on a market">
             Reviewing several kinds of evidence helps surface where market drivers agree and where they conflict.
           </SectionHeading>
-          <ul className="editorial-list" role="list">
+          <ul className="feature-list factor-list" role="list">
             {analyticalFactors.map(({ icon, title, text }) => (
               <li key={title}>
                 <Icon name={icon} />

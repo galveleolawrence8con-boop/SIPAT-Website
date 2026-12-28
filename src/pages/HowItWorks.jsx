@@ -21,22 +21,44 @@ export default function HowItWorks() {
           <div>
             <SectionHeading id="explanation-title" title="How a score becomes an explanation" />
             <div className="copy-block">
-              <h3>Rules calculate the assessment</h3>
-              <p>SIPAT’s rule engine produces numerical assessments based on defined inputs and methods.</p>
-              <h3>AI explains the evidence</h3>
-              <p>AI interprets the available factors. The source data and rule-based score stay intact, and missing evidence stays visible.</p>
+              <div>
+                <Icon name="bars" />
+                <div>
+                  <h3>Rules calculate the assessment</h3>
+                  <p>SIPAT’s rule engine produces numerical assessments based on defined inputs and methods.</p>
+                </div>
+              </div>
+              <div>
+                <Icon name="chip" />
+                <div>
+                  <h3>AI explains the evidence</h3>
+                  <p>AI interprets the available factors. The source data and rule-based score stay intact, and missing evidence stays visible.</p>
+                </div>
+              </div>
             </div>
           </div>
           <aside className="method-example" aria-labelledby="example-title">
             <p className="section-label">Illustrative example</p>
             <h3 id="example-title">When <span>EUR/USD</span> factors disagree</h3>
-            <p>Higher-than-expected European inflation could support the euro if it changes interest rate expectations. At the same time, a falling EUR/USD chart could point to technical weakness.</p>
-            <p>The scorecard can show both factors. The explanation puts the disagreement in context so you can judge its significance independently.</p>
+            <dl className="example-factors">
+              <div>
+                <dt><Icon name="bars" />Fundamental factor</dt>
+                <dd>Higher-than-expected European inflation could support the euro if it changes interest rate expectations.</dd>
+              </div>
+              <div>
+                <dt><Icon name="trend" />Technical factor</dt>
+                <dd>At the same time, a falling EUR/USD chart could point to technical weakness.</dd>
+              </div>
+              <div>
+                <dt><Icon name="eye" />Conflicting evidence</dt>
+                <dd>The scorecard can show both factors. The explanation puts the disagreement in context so you can judge its significance independently.</dd>
+              </div>
+            </dl>
           </aside>
         </div>
         <div className="container detail-actions">
           <ActionLink href={links.product.href} icon="arrow">Explore the product</ActionLink>
-          <a className="section-link" href={links.markets.href}>Explore markets <Icon name="arrow" /></a>
+          <ActionLink href={links.markets.href} variant="secondary" icon="arrow">Explore markets</ActionLink>
         </div>
       </section>
     </ContentPage>

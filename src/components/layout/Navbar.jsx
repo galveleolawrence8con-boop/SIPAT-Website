@@ -172,7 +172,7 @@ export default function Navbar() {
                 onClick={closeAfterNavigation} describedBy="nav-account-status">{label}</ActionLink>
             ))}
             {memberLinks.some(({ href }) => !href) && (
-              <small id="nav-account-status" className="nav-account-status">Member access pending</small>
+              <small id="nav-account-status" className="sr-only">Member access pending</small>
             )}
           </div>
         </div>

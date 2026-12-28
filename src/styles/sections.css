@@ -11,12 +11,12 @@
   width: min(79%, 92rem);
   margin-inline-end: max(0px, (100% - 114rem) / 2);
 }
-.hero-media img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: right 24%; }
+.hero-media img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: right 28%; }
 .hero-media::after {
   position: absolute;
   inset: 0;
   content: '';
-  background: linear-gradient(90deg, var(--forest), #0D1812D9 17%, #0D181252 47%, transparent 70%);
+  background: linear-gradient(90deg, var(--forest), #0D1812F2 20%, #0D181270 47%, transparent 73%);
 }
 .hero-inner {
   display: flex;
@@ -24,18 +24,18 @@
   min-height: clamp(25rem, 37vw, 33rem);
   padding-block: clamp(2.5rem, 4.2vw, 4.5rem);
 }
-.hero-copy { max-width: 36rem; min-width: 0; }
+.hero-copy { max-width: 34rem; min-width: 0; }
 .hero-label { display: flex; align-items: center; gap: var(--space-sm); color: var(--porcelain); }
 .hero-label::before { flex: 0 0 1.8rem; height: 2px; background: var(--lime); content: ''; }
 .hero h1 {
   max-width: 8.8ch;
   margin-block: var(--space-md) 1.25rem;
-  font-size: clamp(3rem, 6.2vw, 5.65rem);
+  font-size: clamp(3rem, 6vw, 5.5rem);
   font-weight: 650;
   line-height: .99;
   letter-spacing: -.055em;
 }
-.hero-description { max-width: 39ch; font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 1.5; }
+.hero-description { max-width: 40ch; font-size: clamp(1rem, 1.3vw, 1.25rem); line-height: 1.55; }
 .hero-actions {
   display: flex;
   align-items: center;
@@ -87,7 +87,8 @@
 .market-item + .market-item { border-inline-start: 1px solid var(--line); padding-inline-start: 1.25cqi; }
 .market-item a {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  padding-block: .125rem;
   gap: clamp(.5rem, 1cqi, .875rem);
   min-height: var(--control-height);
 }
@@ -108,8 +109,9 @@
   .market-item p { font-size: var(--text-label); }
 }
 @container (width < 50rem) {
-  .market-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
-  .market-item + .market-item { padding: 0; border: 0; }
+  .market-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); }
+  .market-item + .market-item { padding-inline-start: 0; border-inline-start: 0; }
+  .market-item { padding-block-start: var(--space-xs); border-top: 1px solid var(--line); }
   .market-item a { flex-direction: row; }
   .market-item svg { width: 1.25rem; height: 1.25rem; }
 }
@@ -137,10 +139,10 @@
 }
 .product h2 { max-width: 19ch; }
 .product .section-description { max-width: 39ch; }
-.check-list { display: grid; gap: .625rem; margin-top: var(--space-lg); }
+.check-list { display: grid; gap: .75rem; margin-top: var(--space-lg); }
 .check-list li { display: flex; align-items: flex-start; gap: var(--space-sm); font-weight: 500; }
 .check-list svg { width: 1.1rem; height: var(--icon-size); color: var(--lime); stroke-width: 2; }
-.preview-link { margin-top: var(--space-md); color: var(--lime); }
+.preview-link { margin-top: var(--space-md); }
 .device-preview { min-width: 0; width: 100%; max-width: 50rem; justify-self: center; }
 .device-preview img { width: 100%; height: auto; border-radius: var(--radius); }
 .device-preview figcaption {
@@ -152,61 +154,98 @@
   text-wrap: balance;
 }
 
-.workflow { border-block: 1px solid var(--line); background: var(--surface); }
+
+.workflow { border-block: 1px solid var(--line); background: var(--surface); padding-block: var(--section-compact); }
 .workflow .section-heading, .workflow-next { text-align: center; }
 .workflow .section-description { margin-inline: auto; }
-.workflow-next { margin-top: var(--space-sm); }
+.workflow-next { margin-top: var(--space-lg); }
 .workflow-grid {
-  --step-icon: 2.125rem;
+  --node-size: 2.75rem;
+  --stage-gap: clamp(1rem, 2.4cqi, 2rem);
   counter-reset: stage;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-lg);
+  row-gap: var(--stage-gap);
   margin-top: var(--section-gap);
 }
-.workflow-step { position: relative; counter-increment: stage; }
-.workflow-symbol { display: flex; align-items: center; gap: var(--space-sm); color: var(--soft-green); }
-.workflow-icon { width: var(--step-icon); height: var(--step-icon); }
-.workflow-step:not(:last-child) .workflow-symbol::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--line);
+.workflow-step {
+  position: relative;
+  counter-increment: stage;
+  padding-inline-end: var(--stage-gap);
 }
-.workflow-arrow { order: 1; width: 1.15rem; height: 1.15rem; }
-.workflow-step h3 { margin-top: var(--space-md); }
-.workflow-step h3::before {
+.workflow-symbol {
+  display: grid;
+  place-items: center;
+  width: var(--node-size);
+  height: var(--node-size);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  color: var(--soft-green);
+}
+.workflow-symbol svg { width: var(--icon-size); height: var(--icon-size); }
+.workflow-step::after {
+  position: absolute;
+  inset: calc(var(--node-size) / 2) .85rem auto calc(var(--node-size) + .5rem);
+  border-top: 1px solid var(--line);
+  content: '';
+}
+.workflow-arrow {
+  position: absolute;
+  top: calc(var(--node-size) / 2);
+  right: .25rem;
+  width: 1rem;
+  height: 1rem;
+  translate: 0 -50%;
+  color: var(--soft-green);
+}
+.workflow-step:last-child::after { content: none; }
+.workflow-step h3 { margin-top: var(--space-sm); }
+.method-steps h3::before {
   content: counter(stage, decimal-leading-zero) / '';
   display: inline-block;
-  margin-inline-end: .6rem;
+  margin-inline-end: .625rem;
   vertical-align: .12em;
   font: 500 var(--text-label)/1 var(--font-data);
-  color: var(--lime);
+  color: var(--soft-green);
 }
 .workflow-step p { margin-top: var(--space-xs); color: var(--muted); }
+.workflow .workflow-step { padding-inline: calc(var(--stage-gap) / 2); text-align: center; }
+.workflow .workflow-symbol, .workflow .workflow-step p { margin-inline: auto; }
 .workflow .workflow-step p { max-width: 26ch; }
+.workflow .workflow-step::after {
+  inset-inline-start: calc(50% + var(--node-size) / 2 + .5rem);
+}
+.workflow .workflow-step + .workflow-step::before {
+  position: absolute;
+  inset: calc(var(--node-size) / 2) calc(50% + var(--node-size) / 2 + .5rem) auto 0;
+  border-top: 1px solid var(--line);
+  content: '';
+}
 @container (width < 66rem) {
-  .method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
-  .method-steps li:nth-child(2) .workflow-symbol::after { content: none; }
-  .method-steps li:nth-child(2) .workflow-arrow { display: none; }
+  .method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
+  .method-steps .workflow-step:nth-child(2)::after { content: none; }
+  .method-steps .workflow-step:nth-child(2) .workflow-arrow { display: none; }
 }
 @container (width < 47rem) {
   .workflow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .workflow-step:nth-child(2) .workflow-symbol::after { content: none; }
+  .workflow-step:nth-child(2)::after { content: none; }
   .workflow-step:nth-child(2) .workflow-arrow { display: none; }
+  .workflow .workflow-step:nth-child(3)::before { content: none; }
 }
 @container (width < 37rem) {
-  .workflow-grid { --step-icon: 1.8rem; grid-template-columns: 1fr; gap: var(--space-lg); }
-  .workflow .section-heading, .workflow-next { text-align: left; }
-  .workflow .section-description { margin-inline: 0; }
-  .workflow-step { display: grid; grid-template-columns: var(--step-icon) minmax(0, 1fr); gap: var(--space-md); }
-  .workflow-step h3 { margin-top: .125rem; }
+  .workflow-grid { --node-size: 2.5rem; grid-template-columns: 1fr; gap: var(--space-lg); }
+  .workflow :is(.section-heading, .workflow-step), .workflow-next { text-align: left; }
+  .workflow :is(.section-description, .workflow-step p) { margin-inline: 0; }
   .workflow .workflow-step p { max-width: none; }
-  .workflow-symbol { align-items: flex-start; }
-  .workflow-arrow, .workflow-step:not(:last-child) .workflow-symbol::after { display: none; }
-  .workflow-step:not(:last-child)::after {
-    position: absolute;
-    inset: calc(var(--step-icon) + .5rem) auto -1rem calc(var(--step-icon) / 2);
+  .workflow-step { display: grid; grid-template-columns: var(--node-size) minmax(0, 1fr); gap: var(--space-md); }
+  .workflow .workflow-step, .method-steps .workflow-step { padding-inline: 0; }
+  .workflow .workflow-step + .workflow-step::before { content: none; }
+  .workflow-step h3 { margin-top: .1875rem; }
+  .workflow-arrow { display: none; }
+  .workflow .workflow-step:not(:last-child)::after, .method-steps .workflow-step:not(:last-child)::after {
+    inset: calc(var(--node-size) + .25rem) auto calc(-1 * var(--space-lg) + .25rem) calc(var(--node-size) / 2);
+    border: 0;
     border-inline-start: 1px solid var(--line);
     content: '';
   }
@@ -221,7 +260,7 @@
 }
 .customer-layout h2 { font-size: clamp(1.8rem, 2.7vw, 2.5rem); }
 .customer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--item-gap); }
-.customer-card { padding-block: 1.25rem .25rem; border-top: 1px solid var(--line); }
+.customer-card { padding-block: var(--space-md) var(--space-xs); border-top: 1px solid var(--line); }
 .customer-card > svg, .subscription-type > svg { display: block; color: var(--soft-green); width: 1.75rem; height: 1.75rem; }
 .customer-card h3, .subscription-type h3 { font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
 .customer-card h3 { margin-block: var(--space-sm) var(--space-xs); }
@@ -234,8 +273,16 @@
 .subscription-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--item-gap); }
 .subscription-type { display: flex; gap: var(--space-sm); }
 .subscription-type h3 { margin-bottom: var(--space-xs); }
-.plans-cta { padding-top: var(--space-lg); margin-top: var(--space-md); border-top: 1px solid var(--line); }
-.pending-note { margin-top: var(--space-sm); color: var(--muted); font-size: var(--text-small); }
+.plans-cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  padding-top: var(--space-md);
+  margin-top: var(--space-md);
+  border-top: 1px solid var(--line);
+}
+.pending-note { max-width: 32ch; color: var(--muted); font-size: var(--text-small); }
 
 @container (25.5rem <= width < 32rem) {
   .subscription-type { flex-direction: column; }

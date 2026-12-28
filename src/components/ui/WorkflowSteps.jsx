@@ -6,10 +6,8 @@ export default function WorkflowSteps({ details }) {
     <ol className={details ? 'workflow-grid method-steps' : 'workflow-grid'} role="list">
       {workflow.map(({ icon, title, text }, index) => (
         <li className="workflow-step" key={title}>
-          <div className="workflow-symbol">
-            <Icon name={icon} className="workflow-icon" />
-            {index < workflow.length - 1 && <Icon name="arrow" className="workflow-arrow" />}
-          </div>
+          <div className="workflow-symbol"><Icon name={icon} /></div>
+          {index < workflow.length - 1 && <Icon name="arrow" className="workflow-arrow" />}
           <div>
             <h3>{title}</h3>
             <p>{details ? details[index] : text}</p>

@@ -18,22 +18,50 @@ test('only the matching primary route is emphasized on How It Works', async ({ p
   }
 })
 
-test('both unavailable account links have a readable status at the menu boundary', async ({ page }) => {
+test('unavailable account links retain descriptions without visible status copy in the header', async ({ page }) => {
   await page.goto('/')
   for (const width of [991, 992, 1024, 1440]) {
     await page.setViewportSize({ width, height: 800 })
     if (width < 992) await menu(page).click()
     const accounts = page.locator('.nav-actions')
     const note = accounts.getByText('Member access pending')
-    await expect(note).toBeInViewport({ ratio: 1 })
-    await expect(note).toHaveCSS('clip-path', 'none')
-    expect(await note.evaluate((el) => el.clientWidth >= el.scrollWidth && el.clientHeight >= el.scrollHeight)).toBe(true)
+    await expect(note).toHaveCSS('clip-path', 'inset(50%)')
     for (const name of ['Sign In', 'Get Started']) {
       const link = accounts.getByRole('link', { name })
+      await expect(link).toBeInViewport({ ratio: 1 })
       await expect(link).toHaveAttribute('aria-disabled', 'true')
       await expect(link).toHaveAccessibleDescription('Member access pending')
       await expect(link).not.toHaveAttribute('href')
     }
+  }
+})
+
+test('Pricing keeps its fragment focus indicator and a visible access notice', async ({ page }) => {
+  await page.goto('/pricing/')
+  const hero = page.locator('#top')
+  await expect(hero).toHaveCSS('outline-style', 'none')
+  await expect(page.getByRole('main').getByText('Member access pending')).toBeVisible()
+  await page.goto('/pricing/#top')
+  await expect(hero).toBeFocused()
+  await expect(hero).toHaveCSS('outline-style', 'solid')
+  await expect(page.getByRole('link', { name: 'View subscription plans' }))
+    .toHaveAccessibleDescription('Pricing, billing terms and plan inclusions will be published after approval.')
+})
+
+test('the Pricing heading keeps its height while the brand font loads', async ({ page }) => {
+  await page.goto('/pricing/')
+  await page.evaluate(() => document.fonts.ready)
+  const heading = page.getByRole('heading', { level: 1 })
+  for (const width of [320, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    const heights = await heading.evaluate((element) => {
+      const loaded = element.getBoundingClientRect().height
+      element.style.fontFamily = 'system-ui, sans-serif'
+      const fallback = element.getBoundingClientRect().height
+      element.style.removeProperty('font-family')
+      return { loaded, fallback }
+    })
+    expect(heights.fallback, `Heading height at ${width}px`).toBeCloseTo(heights.loaded)
   }
 })
 

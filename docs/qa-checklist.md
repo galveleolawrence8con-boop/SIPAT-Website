@@ -1,5 +1,24 @@
 # SIPAT quality assessment
 
+## Phase 2 UI refinement against `edfe901`
+
+Reviewed the December 2026 SIPAT Team Task Implementation Guide, the Product Familiarization Guide and its embedded homepage mockup, the repository documentation, the prior QA report for `6953603`, and the Phase 1 screenshots. The homepage keeps the mockup's layout sequence and the current approved artwork. The six-route scope in the current brief carries forward the navigation implemented after the original homepage-only guide. No newer approved subpage composition was located.
+
+| Check | Result |
+| --- | --- |
+| Pricing hero | Pricing uses a text-only introduction in the feature branch, on `main`, and in the route history. The asset inventory contains no Pricing hero image. Centered the existing copy and CTA. A direct visit to `/pricing/#top` reproduces the reported lime outline through `:focus-visible`. A plain visit has no outline. |
+| Footer and workflow alignment | At 1440px the header, workflow and footer each had 88px gutters before and after. The footer brand track changed from about 395px to 320px. The compact workflow now centers each stage around its icon. |
+| Runtime and build | Node.js 22.24.0, npm 10.9.9, Vite 8.4.5. Lint and the six-entry production build passed. Gzipped output is 77.25 kB JavaScript and 6.86 kB CSS. |
+| Regression suite | Playwright 1.64.1 with Chromium 156.0.8078.4 passed all 60 tests. The header availability test now checks visually hidden status and accessible descriptions. Two new Pricing regressions cover fragment focus, the visible access disclosure and stable heading height during a font swap. |
+| Responsive review | Captured and inspected all six pages at 320, 375, 390, 768, 844 landscape, 1024, 1280, 1440, 1920, 2560 and 3440px. Supplemental Edge 159 checks covered 138 layouts including the 991/992px nav transition and 200% root text. Those checks found zero overflow or browser errors. |
+| Accessibility | Checked keyboard focus, direct fragment visits, mobile first-tap navigation, reduced motion and accessible disabled labels. Sampled solid-background text reached at least 6.14:1. Photographic hero text was reviewed visually. Physical devices, Firefox, Safari and manual screen-reader testing remain pending. |
+| Pricing font loading | With a simulated 450 ms font delay, the heading matched its final height at all 11 capture sizes. At 1440px the measured layout shift dropped from 0.107 to 0.004 after the fix. |
+| Asset integrity | All 10 images matched the base commit and their production build copies byte for byte. |
+
+Local evidence lives in `output/playwright/phase2-edfe901/`. Open `comparison.html` for 66 paired full-page captures and 13 additional interaction captures in the after gallery. Original Phase 1 artifacts remain in their separate folders.
+
+Member System, subscription and inquiry destinations still await approval. The trailing-slash metadata and unknown-path behavior remain open routing items.
+
 ## UI refinement against `6953603`
 
 The Windows verification used Node.js 22.24.0, npm 10.9.9 and Playwright Chromium 156.0.8078.4. Lint and the six-entry Vite production build passed. All 58 Playwright tests passed, including the 48 existing regressions. The 10 additional cases in `tests/e2e/navigation.spec.js` cover primary route emphasis, pending account descriptions, dropdown focus, text enlargement, responsive link alignment and first-tap navigation.

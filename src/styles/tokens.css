@@ -20,6 +20,10 @@
   --porcelain: #F4F5F2;
   --lime: #B9F529;
   --action-hover: #D1FF73;
+  --action-secondary: #293B32;
+  --action-secondary-hover: #34493D;
+  --action-secondary-line: #799687;
+  --inactive-text: #8F9F94;
   --focus-color: var(--lime);
   --market-green: #589B70;
   --market-red: #DC5656;
@@ -53,7 +57,7 @@
   --text-small: .875rem;
   --text-link: .9375rem;
   --section-text: clamp(1rem, .93rem + .22vw, 1.125rem);
-  --title-page: clamp(2.125rem, 1.42rem + 2.55vw, 4rem);
+  --title-page: clamp(2.125rem, 1.4rem + 2.35vw, 3.75rem);
   --title-section: clamp(1.8rem, 1.26rem + 1.8vw, 2.875rem);
   --title-item: clamp(1.1875rem, 1.045rem + .44vw, 1.4375rem);
   --focus-width: 2px;

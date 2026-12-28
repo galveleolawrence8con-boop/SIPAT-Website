@@ -25,7 +25,7 @@ export default function Markets() {
       <section className="forex-focus section-pad" id={forex.id} aria-labelledby="forex-title" tabIndex={-1}>
         <div className="container editorial-split">
           <div>
-            <Icon name={forex.icon} className="feature-icon" />
+            <span className="forex-icon"><Icon name={forex.icon} /></span>
             <SectionHeading id="forex-title" label="Initial market focus" title={forex.title}>
               SIPAT is designed to help researchers compare currency pairs and interpret the factors driving them.
             </SectionHeading>
@@ -41,14 +41,14 @@ export default function Markets() {
         </div>
       </section>
       <section className="detail-band section-pad" aria-labelledby="roadmap-title">
-        <div className="container editorial-split">
+        <div className="container">
           <div>
             <SectionHeading id="roadmap-title" title="Expansion roadmap">
               Coverage for these asset classes is planned. Timing and supported instruments are pending.
             </SectionHeading>
             <a className="section-link detail-next" href={links.workflow.href}>View how SIPAT analyzes markets <Icon name="arrow" /></a>
           </div>
-          <ul className="editorial-list" role="list">
+          <ul className="feature-list roadmap-grid" role="list">
             {roadmap.map(({ id, icon, title }) => (
               <li key={id} id={id} tabIndex={-1}>
                 <Icon name={icon} />
