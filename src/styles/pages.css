@@ -206,7 +206,7 @@
 /* Keep the heading on the same number of lines when the brand font swaps in. */
 .pricing-page .detail-hero h1 {
   max-width: 12.5em;
-  font-size: clamp(1.875rem, 10cqi, var(--title-page));
+  font-size: clamp(1.75rem, 10cqi, var(--title-page));
 }
 .pricing-page .detail-hero { padding-block: var(--section-spacious); background: var(--surface-raised); }
 .access-options {
