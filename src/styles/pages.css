@@ -63,10 +63,8 @@
 .feature-list p { max-width: 43ch; margin-top: var(--space-xs); color: var(--muted); }
 .feature-list li:target {
   background: var(--surface);
-  outline: var(--focus-width) solid var(--focus-color);
-  outline-offset: .375rem;
 }
-.feature-list li:target h3 { color: var(--lime); }
+.feature-list li:target h3 { color: var(--soft-green); }
 .research-section, .forex-focus, .roadmap-section { padding-block: var(--section-spacious); }
 .analysis-section .section-heading { text-align: center; }
 .analysis-section .section-description { margin-inline: auto; max-width: 56ch; }

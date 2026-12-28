@@ -57,6 +57,18 @@ test('loads the homepage sections, transparent logo, favicon, and artwork', asyn
   expect(missingAnchors).toEqual([])
 })
 
+test('gives the desktop hero more vertical room without hiding mobile artwork', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  const hero = page.locator('.hero')
+  await expect.poll(() => hero.evaluate((element) => element.getBoundingClientRect().height)).toBeGreaterThan(580)
+  await expect(hero.getByRole('link', { name: 'Explore SIPAT' })).toBeVisible()
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(hero.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(hero.locator('.hero-media')).toBeVisible()
+})
+
 test('supports keyboard disclosure navigation and restores focus on Escape', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/')
@@ -328,14 +340,23 @@ test('focuses market targets from the index and footer and on history traversal'
   const index = page.getByRole('navigation', { name: 'Jump to a market' })
   await index.getByRole('link', { name: 'Equities' }).click()
   await expect(page.locator('#equities')).toBeFocused()
+  await expect(page.locator('#equities')).toHaveCSS('outline-style', 'none')
   await page.getByRole('contentinfo').getByRole('link', { name: 'Crypto' }).click()
   await expect(page.locator('#crypto')).toBeFocused()
+  await expect(page.locator('#crypto')).toHaveCSS('outline-style', 'none')
   await page.goBack()
   await expect(page.locator('#equities')).toBeFocused()
   await page.goForward()
   await expect(page.locator('#crypto')).toBeFocused()
   await page.reload()
   await expect(page.locator('#crypto')).toBeFocused()
+
+  await page.goto('/markets/')
+  const cryptoLink = page.getByRole('navigation', { name: 'Jump to a market' }).getByRole('link', { name: 'Crypto' })
+  await cryptoLink.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#crypto')).toBeFocused()
+  await expect(page.locator('#crypto')).toHaveCSS('outline-style', 'solid')
 })
 
 test('presents confirmed navigation and clearly states pending commercial actions', async ({ page }) => {
@@ -349,12 +370,19 @@ test('presents confirmed navigation and clearly states pending commercial action
   await expect(page.getByRole('link', { name: 'Get Started' })).toHaveAttribute('aria-disabled', 'true')
 })
 
-test('connects the homepage to market, access, and product information', async ({ page }) => {
+test('keeps market coverage informational and links to access and product information', async ({ page }) => {
   await page.goto('/')
-  await page.locator('#commodities').getByRole('link').click()
-  await expect(page).toHaveURL(/\/markets\/#commodities$/)
-  await expect(page.locator('#commodities')).toBeFocused()
-  await page.goBack()
+  const marketItems = page.locator('.market-grid .market-item')
+  await expect(marketItems).toHaveCount(5)
+  await expect(page.locator('#forex h3')).toHaveText('Forex')
+  await expect(page.locator('#forex p')).toHaveText('Major, Minor, Exotic')
+  await expect(page.locator('#equities p')).toHaveText('Local & Global Stocks')
+  await expect(page.locator('#indices p')).toHaveText('Global Market Indices')
+  await expect(page.locator('#commodities p')).toHaveText('Gold, Oil, Metals & More')
+  await expect(page.locator('#crypto p')).toHaveText('Major Digital Assets')
+  await expect(marketItems.locator('a')).toHaveCount(0)
+  await expect(page.locator('.market-status, .market-note')).toHaveCount(0)
+
   await page.getByRole('link', { name: 'Compare access options' }).click()
   await expect(page).toHaveURL(/\/pricing\/$/)
   await page.getByRole('link', { name: 'Institutional access' }).click()
@@ -365,4 +393,23 @@ test('connects the homepage to market, access, and product information', async (
   await expect(art).toHaveAttribute('loading', 'eager')
   await expect.poll(() => art.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true)
   await expect(page.getByRole('link', { name: 'Sign In' })).toHaveAttribute('aria-disabled', 'true')
+})
+
+test('centers workflow steps on wide screens and keeps their copy left-aligned on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/how-it-works/')
+  const steps = page.locator('.method-steps .workflow-step')
+  await expect(steps).toHaveCount(4)
+
+  const centered = await steps.evaluateAll((items) => items.every((item) => {
+    const itemBounds = item.getBoundingClientRect()
+    const iconBounds = item.querySelector('.workflow-symbol').getBoundingClientRect()
+    return Math.abs((itemBounds.left + itemBounds.right) / 2 -
+      (iconBounds.left + iconBounds.right) / 2) < 1
+  }))
+  expect(centered).toBe(true)
+  await expect(steps.first()).toHaveCSS('text-align', 'center')
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(steps.first()).toHaveCSS('text-align', 'left')
 })
