@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { legacySections, memberLinks, primaryLinks, publicPagePath } from '../../config/site.js'
 import ActionLink from '../ui/ActionLink.jsx'
 import BrandLogo from '../ui/BrandLogo.jsx'
@@ -10,13 +10,13 @@ const readLocation = () => {
   const path = publicPagePath(pathname)
   return path + (path === '/' ? legacySections[hash] ?? hash : hash)
 }
-const desktopQuery = '(min-width: 62rem)'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const [desktop, setDesktop] = useState(() => window.matchMedia(desktopQuery).matches)
+  const [desktop, setDesktop] = useState(false)
   const [active, setActive] = useState(readLocation)
   const currentPage = active.split('#')[0]
+  const hasPrimaryPage = primaryLinks.some(({ href }) => href === currentPage)
   const [expanded, setExpanded] = useState(null)
   const toggle = useRef(null)
   const disclosure = useRef(null)
@@ -29,22 +29,32 @@ export default function Navbar() {
     return () => window.removeEventListener('hashchange', updateHash)
   }, [])
 
-  useEffect(() => {
-    const breakpoint = window.matchMedia(desktopQuery)
-    function updateLayout({ matches }) {
-      const focused = focusedControl.current
-      if (matches && focused === toggle.current) {
-        header.current.querySelector('.nav-link-row > a')?.focus({ preventScroll: true })
-      } else if (!matches && focused?.closest('.nav-menu')) {
-        toggle.current?.focus({ preventScroll: true })
-      }
+  useLayoutEffect(() => {
+    // Read the CSS layout so enlarged root text and viewport changes use the same breakpoint.
+    function updateLayout() {
+      const matches = toggle.current.getClientRects().length === 0
+      if (matches === desktop) return
       setDesktop(matches)
       setOpen(false)
       setExpanded(null)
     }
-    breakpoint.addEventListener('change', updateLayout)
-    return () => breakpoint.removeEventListener('change', updateLayout)
-  }, [])
+    updateLayout()
+    const observer = new ResizeObserver(updateLayout)
+    observer.observe(toggle.current)
+    return () => observer.disconnect()
+  }, [desktop])
+
+  // Focus the new target after React has removed inert from the desktop links.
+  useLayoutEffect(() => {
+    const focused = focusedControl.current
+    if (desktop && focused === toggle.current) {
+      header.current.querySelector('.nav-link-row > a')?.focus({ preventScroll: true })
+    } else if (desktop && focused?.closest('.nav-submenu')) {
+      focused.closest('.nav-item')?.querySelector('.nav-disclosure')?.focus({ preventScroll: true })
+    } else if (!desktop && focused?.closest('.nav-menu')) {
+      toggle.current.focus({ preventScroll: true })
+    }
+  }, [desktop])
 
   useEffect(() => {
     if (!open && !expanded) return
@@ -97,10 +107,14 @@ export default function Navbar() {
   function handleBlur(event) {
     const next = event.relatedTarget
     if (!next) return
-    if (!event.currentTarget.contains(next)) focusedControl.current = null
-
-    if (open && !event.currentTarget.contains(next)) setOpen(false)
-    if (expanded && !disclosure.current?.closest('li').contains(next)) setExpanded(null)
+    if (!event.currentTarget.contains(next)) {
+      focusedControl.current = null
+      setOpen(false)
+      setExpanded(null)
+    } else if (desktop && expanded && !disclosure.current?.closest('li').contains(next)) {
+      // Mobile submenus take up space. Let the click finish before moving its target.
+      setExpanded(null)
+    }
   }
 
   function toggleMenu() {
@@ -128,7 +142,7 @@ export default function Navbar() {
                 <li className="nav-item" key={href}>
                   <div className="nav-link-row">
                     <a href={href} aria-current={currentPage === href ? 'page' : undefined}
-                      data-current={submenu?.some((item) => item.href === active) || undefined}
+                      data-current={(!hasPrimaryPage && submenu?.some((item) => item.href === active)) || undefined}
                       onClick={closeAfterNavigation}>{label}</a>
                     {submenu && (
                       <button ref={isExpanded ? disclosure : null} type="button" className="nav-disclosure"
@@ -158,7 +172,7 @@ export default function Navbar() {
                 onClick={closeAfterNavigation} describedBy="nav-account-status">{label}</ActionLink>
             ))}
             {memberLinks.some(({ href }) => !href) && (
-              <small id="nav-account-status" className="nav-account-status">Member access pending</small>
+              <small id="nav-account-status" className="sr-only">Member access pending</small>
             )}
           </div>
         </div>

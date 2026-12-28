@@ -24,7 +24,7 @@ export default function Hero() {
           <p className="hero-description">Transform complex financial data into clear, actionable insights through explainable analytics and artificial intelligence.</p>
           <div className="hero-actions">
             <ActionLink href={links.product.href} icon="arrow">Explore SIPAT</ActionLink>
-            <ActionLink href={links.workflow.href} variant="play" icon="play">See how it works</ActionLink>
+            <ActionLink href={links.workflow.href} variant="secondary" icon="arrow">See how it works</ActionLink>
           </div>
         </div>
       </div>
