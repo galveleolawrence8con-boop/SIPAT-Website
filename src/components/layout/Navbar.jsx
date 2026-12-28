@@ -15,6 +15,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [desktop, setDesktop] = useState(false)
   const [active, setActive] = useState(readLocation)
+  const signIn = memberLinks.find(({ label }) => label === 'Sign In')
   const currentPage = active.split('#')[0]
   const hasPrimaryPage = primaryLinks.some(({ href }) => href === currentPage)
   const [expanded, setExpanded] = useState(null)
@@ -135,10 +136,21 @@ export default function Navbar() {
       onFocus={(event) => { focusedControl.current = event.target }}>
       <nav className="container navbar" aria-label="Main navigation">
         <BrandLogo onClick={closeAfterNavigation} />
+        {signIn && (
+          <div className="nav-mobile-signin">
+            <ActionLink href={signIn.href} variant={signIn.variant}
+              describedBy={!signIn.href ? 'nav-mobile-account-status' : undefined}>
+              {signIn.label}
+            </ActionLink>
+            {!signIn.href && (
+              <small id="nav-mobile-account-status" className="sr-only">Member access pending</small>
+            )}
+          </div>
+        )}
         <button ref={toggle} type="button" className="menu-toggle"
           aria-expanded={open} aria-controls="primary-menu" onClick={toggleMenu}>
           <Icon name={open ? 'close' : 'menu'} />
-          <span>{open ? 'Close' : 'Menu'}</span>
+          <span className="sr-only">{open ? 'Close' : 'Menu'}</span>
         </button>
         <div className="nav-menu" id="primary-menu" data-open={open} inert={!desktop && !open}>
           <ul className="nav-links" role="list">

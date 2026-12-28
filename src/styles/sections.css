@@ -169,6 +169,7 @@
 .check-list { display: grid; gap: .75rem; margin-top: var(--space-lg); }
 .check-list li { display: flex; align-items: flex-start; gap: var(--space-sm); font-weight: 500; }
 .check-list svg { width: 1.1rem; height: var(--icon-size); color: var(--lime); stroke-width: 2; }
+.product-tabs { display: none; }
 .preview-link { margin-top: var(--space-md); }
 .device-preview {
   min-width: 0;

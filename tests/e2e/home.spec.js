@@ -69,6 +69,89 @@ test('gives the desktop hero more vertical room without hiding mobile artwork', 
   await expect(hero.locator('.hero-media')).toBeVisible()
 })
 
+test('keeps mobile homepage tile text and spacing consistent', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+
+  const metrics = await page.evaluate(() => {
+    const textSelectors = [
+      '.hero-description',
+      '.market-item h3',
+      '.market-item p',
+      '.market-availability-note',
+      '.customer-card h3',
+      '.customer-card p',
+      '.subscription-type h3',
+      '.subscription-type p',
+      '.pending-note',
+    ]
+    const fontSizes = textSelectors.map((selector) => getComputedStyle(document.querySelector(selector)).fontSize)
+    const tiles = [...document.querySelectorAll('.market-item, .customer-card')]
+    return {
+      fontSizes,
+      tilePadding: tiles.map((tile) => getComputedStyle(tile).padding),
+      marketWidths: [...document.querySelectorAll('.market-item')].map((tile) => tile.getBoundingClientRect().width),
+    }
+  })
+
+  expect(metrics.fontSizes).toEqual(Array(9).fill('16px'))
+  expect(new Set(metrics.tilePadding).size).toBe(1)
+  expect(metrics.tilePadding[0]).toBe('12px')
+  expect(metrics.marketWidths[0]).toBeGreaterThan(metrics.marketWidths[1])
+  expect(new Set(metrics.marketWidths.slice(1).map(Math.round)).size).toBe(1)
+})
+
+test('mobile header actions and product showcase tabs are accessible and usable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+
+  const header = page.getByRole('banner')
+  expect(Math.round((await header.boundingBox()).height)).toBe(56)
+
+  const menuButton = header.getByRole('button', { name: 'Menu', exact: true })
+  const menuBounds = await menuButton.boundingBox()
+  expect(menuBounds.width).toBe(44)
+  expect(menuBounds.height).toBe(44)
+
+  const signIn = header.getByRole('link', { name: 'Sign In', exact: true })
+  await expect(signIn).toBeVisible()
+  await expect(signIn).toHaveAttribute('aria-disabled', 'true')
+
+  const tabs = page.getByRole('tablist', { name: 'Product showcase views' })
+  const previewTab = tabs.getByRole('tab', { name: 'Product Preview' })
+  await expect(previewTab).toHaveAttribute('aria-selected', 'true')
+  await previewTab.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(tabs.getByRole('tab', { name: 'Forex Scanner' })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tabpanel', { name: 'Forex Scanner' })).toContainText('Major pairs')
+  await page.keyboard.press('ArrowRight')
+  await expect(tabs.getByRole('tab', { name: 'Factor Detail' })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tabpanel', { name: 'Factor Detail' })).toContainText('Fundamental')
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 })
+    const tabBar = await tabs.boundingBox()
+    const scrollWidths = await tabs.evaluate((element) => [element.clientWidth, element.scrollWidth])
+    expect(scrollWidths[1]).toBeLessThanOrEqual(scrollWidths[0])
+    expect(tabBar.width).toBeGreaterThan(0)
+  }
+})
+
+test('keeps mobile quick navigation floating, active, and visible while scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+
+  const dock = page.getByRole('navigation', { name: 'Quick navigation' })
+  await expect(dock).toBeVisible()
+  await expect(dock.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
+
+  const bounds = await dock.boundingBox()
+  expect(bounds.x).toBeGreaterThan(0)
+  expect(bounds.x + bounds.width).toBeLessThan(390)
+  expect(bounds.y + bounds.height).toBeLessThan(844)
+  await page.locator('footer').scrollIntoViewIfNeeded()
+  await expect(dock).toBeVisible()
+})
+
 test('keeps the primary hero action fully visible on short landscape phones', async ({ browser }) => {
   const page = await browser.newPage({ hasTouch: true, isMobile: true, reducedMotion: 'reduce' })
   try {
