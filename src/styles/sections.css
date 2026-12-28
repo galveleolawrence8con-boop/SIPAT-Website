@@ -155,7 +155,7 @@
 }
 
 
-.workflow { border-block: 1px solid var(--line); background: var(--surface); padding-block: var(--section-spacious); }
+.workflow { border-block: 1px solid var(--line); background: var(--surface); }
 .workflow .section-heading, .workflow-next { text-align: center; }
 .workflow .section-description { margin-inline: auto; }
 .workflow-next { margin-top: var(--space-lg); }

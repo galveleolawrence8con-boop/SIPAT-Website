@@ -1,5 +1,47 @@
 # SIPAT quality assessment
 
+## Phase 4 final review against `0c9c9c8`
+
+28 December 2026 · `feature/ui-ux-refinement`. The tree was clean at the start. The previous Forex icons and framed inquiry panel were already committed in this checkpoint. This pass changes CSS and the QA record only.
+
+### Visual decisions
+
+| Area | Result |
+| --- | --- |
+| Home | The workflow uses the shared standard padding. At 1440px each side decreased from 89px to 72px. The existing four centered stages, green-to-lime progression, standalone icons and mobile order remain. The hero label stays porcelain over the photograph, and the audience keeps its spacious layout and muted icons as in the reference. |
+| Product | The five perspectives use the same padding adjustment. The introduction remains centered. Five equal columns fit from 75rem, with fewer columns on smaller screens. The research tools, scorecard and actions retain their hierarchy. |
+| Markets | A shared lime eyebrow identifies the page. The jump navigation retains a separate muted label. The initial Forex focus, confirmation note and roadmap keep their distinct sections. |
+| How It Works | The page eyebrow uses the same treatment. The shared heading scale, numbered workflow and hypothetical example remain intact. |
+| Pricing | The common eyebrow rule replaces a Pricing-only rule. The left-aligned hero, secondary product link, equal access cards, pending notice and disabled subscription control are unchanged. |
+| Partnerships | The title is 6% larger from 58rem, about 60px at 1440px. The collaboration introduction stays centered beside the four categories. The closing section at 1440px is 376px tall, down from 442px. The icon, balanced notice and actions share the same panel, separate from the footer. |
+| Footer | Three equal link columns share the desktop grid with branding. At 1440px the brand track changed from 296px to 279px. The column starts are 88, 416, 744 and 1073px. The original site devoted about 40% to branding. Restoring that split would enlarge the gap the brief asks to reduce. Mobile grouping and the attribution divider are unchanged. |
+
+The Team Task Implementation Guide (001, 003, 004, 006 and Appendix D) and Product Familiarization Guide (01, 05–09) establish the brand, content limits, section sequence, external system boundary and QA requirements. The spacing, informational eyebrow color, title increase and column sizing are presentation decisions. The earlier compliance matrix below still applies. The homepage-only specification and on-page hero links differ from the six existing routes and their destinations. This pass preserves the current routes as requested. Team confirmation, public-use asset clearance and official member, subscription and inquiry destinations remain pending.
+
+### Verification and evidence
+
+- `npm run lint`, `npm run build`, all 60 unchanged Playwright tests and `git diff --check` passed on Node 22.24.0 and npm 10.9.9.
+- Chromium 156 and Edge 159 each checked 180 layouts. Each route ran at 24 widths between 320 and 3440px, including 844px landscape, and at 200% root text at 320, 390, 768, 1024, 1440 and 1536px. An experimental arrow offset extended 11px past workflow item bounds. Restoring the existing placement resolved it. No final page overflow, clipping, checked component collisions, broken image loads or browser errors were detected.
+- Chromium followed all 20 distinct linked paths and fragments, including skip links and fragment focus. Both browsers exercised keyboard focus, Escape, smooth scrolling, hover, mobile disclosure navigation and the active and disabled inquiry actions. Checked heading order, labels, disabled descriptions, decorative icons, reduced motion and header/footer alignment. Sampled solid-background text reached at least 6.14:1. The photographic hero was reviewed visually.
+- On all six routes, rendered text, metadata, IDs, image alternatives, link destinations and disabled descriptions matched the checkpoint. All 10 images matched `6953603`, `0c9c9c8` and the production build byte for byte. The Pricing heading font-swap regression passed.
+- Open `output/playwright/phase4-0c9c9c8/comparison.html` locally. Reviewed the six rendered routes at 390, 768 and 1440px. The gallery includes the original site, pre-pass and final full pages, 27 paired section captures and 10 interaction or enlarged-text views. All 118 images loaded. Browser matrices, navigation checks and preservation data remain in the ignored evidence directory.
+- Firefox and WebKit were unavailable. Native Safari, physical devices, manual assistive technology and a deployed host remain untested. These results do not certify WCAG conformance or authorize release.
+
+### Production preview
+
+Lighthouse 13.9.1 ran on the local Vite production preview using headless Chromium 156 and simulated mobile and desktop profiles. Pairs below show mobile / desktop. Each of the 12 initial runs scored 100 for Accessibility and Best Practices, and 66 for SEO. The review-only `noindex` directive prevents crawling. Keep it until release approval.
+
+| Page | Performance | LCP (s) | CLS | TBT (ms) |
+| --- | --- | --- | --- | --- |
+| Home | 97 / 100 | 1.744 / 0.334 | 0 / 0.00021 | 181 / 21 |
+| Product | 95 / 100 | 1.585 / 0.355 | 0.00794 / 0.00483 | 230 / 30 |
+| Markets | 80 / 100 | 1.903 / 0.215 | 0 / 0.00037 | 742 / 41 |
+| How It Works | 91 / 100 | 0.773 / 0.219 | 0 / 0.00206 | 388 / 20 |
+| Pricing | 76 / 100 | 0.818 / 0.225 | 0 / 0.00021 | 1234 / 28 |
+| Partnerships | 96 / 100 | 0.764 / 0.214 | 0.05383 / 0.00021 | 214 / 18 |
+
+The first mobile Pricing trace included a 697ms unattributed task. The Markets trace included a 663ms shared bundle task. Repeating those two audits on the same build gave Pricing 97 Performance (1.506s LCP, 0.00360 CLS, 195ms TBT) and Markets 96 (1.505s, 0, 218ms). Their earlier checkpoint scores were 93 and 95. The large blocking times did not reproduce. Confirm performance on representative phones before release. See `lighthouse-results.json` in the local gallery folder for both runs.
+
 ## Phase 4 visual review against `bb5261d`
 
 28 December 2026 · Local review on `feature/ui-ux-refinement`. Open `output/playwright/phase4-bb5261d/comparison.html` locally. It pairs 28 captures per build and includes 10 additional interaction and text enlargement captures. Full pages use 390, 768 and 1440px. The two sections also have 320 and 3440px comparisons.

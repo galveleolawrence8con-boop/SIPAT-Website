@@ -55,10 +55,10 @@ export default function HowItWorks() {
               </div>
             </dl>
           </aside>
-        </div>
-        <div className="container detail-actions">
-          <ActionLink href={links.product.href} icon="arrow">Explore the product</ActionLink>
-          <ActionLink href={links.markets.href} variant="secondary" icon="arrow">Explore markets</ActionLink>
+          <div className="detail-actions">
+            <ActionLink href={links.product.href} icon="arrow">Explore the product</ActionLink>
+            <ActionLink href={links.markets.href} variant="secondary" icon="arrow">Explore markets</ActionLink>
+          </div>
         </div>
       </section>
     </ContentPage>
