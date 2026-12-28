@@ -44,6 +44,11 @@
   margin-top: clamp(1.5rem, 2.3vw, 2.25rem);
 }
 .hero-actions .action { font-size: 1rem; }
+
+@media (min-width: 62rem) {
+  .hero-inner { min-height: clamp(32rem, 49vw, max(38rem, min(48rem, 82svh))); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy { animation: settle 380ms var(--ease) both; }
   @keyframes settle { from { transform: translateY(6px); } }
