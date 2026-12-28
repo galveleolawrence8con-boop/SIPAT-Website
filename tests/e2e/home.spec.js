@@ -34,7 +34,7 @@ test('loads the homepage sections, transparent logo, favicon, and artwork', asyn
   const showcase = page.locator('#product figure').getByRole('img', { name: /illustrative EUR\/USD/ })
   await showcase.scrollIntoViewIfNeeded()
   await expect.poll(() => showcase.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true)
-  await expect(page.locator('#product figcaption')).toHaveText('Illustrative product visualization. Not live market data.')
+  await expect(page.locator('#product figcaption')).toHaveCount(0)
 
   const transparentLogo = await logo.evaluate(async (image) => {
     await image.decode()
@@ -67,6 +67,70 @@ test('gives the desktop hero more vertical room without hiding mobile artwork', 
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(hero.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(hero.locator('.hero-media')).toBeVisible()
+})
+
+test('keeps the primary hero action fully visible on short landscape phones', async ({ browser }) => {
+  const page = await browser.newPage({ hasTouch: true, isMobile: true, reducedMotion: 'reduce' })
+  try {
+    for (const [width, height] of [[667, 375], [844, 390], [932, 430]]) {
+      await page.setViewportSize({ width, height })
+      await page.goto('/')
+      await page.evaluate(() => document.fonts.ready)
+      await expect(page.locator('#top').getByRole('link', { name: 'Explore SIPAT' })).toBeInViewport({ ratio: 1 })
+    }
+  } finally {
+    await page.close()
+  }
+})
+
+test('makes the initial Forex focus and planned markets clear on the homepage', async ({ page }) => {
+  await page.goto('/')
+  const markets = page.locator('#markets')
+
+  await expect(markets.locator('#forex .market-status')).toHaveText('Initial focus')
+  for (const id of ['equities', 'indices', 'commodities', 'crypto']) {
+    await expect(markets.locator(`#${id} .market-status`)).toHaveText('Planned')
+  }
+  await expect(markets.getByText(/Forex is SIPAT’s initial market focus.*timing and instrument availability are pending/)).toBeVisible()
+  await expect(markets.locator('a')).toHaveCount(0)
+})
+
+test('positions homepage content as research and states access status', async ({ page }) => {
+  await page.goto('/')
+
+  await expect(page.locator('.hero-description')).toContainText('assess the evidence and make your own decisions')
+  await expect(page.getByRole('heading', { name: 'A clearer view of market factors.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Market context for every level of experience' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Access options are being finalized' })).toBeVisible()
+  await expect(page.getByText('Member access is not open yet. Check access options for updates as details are confirmed.')).toBeVisible()
+})
+
+test('scales the product artwork and audience cards with the available space', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 })
+  await page.goto('/')
+  const showcase = page.locator('#product')
+  const figure = showcase.locator('.product-scene')
+  const artwork = figure.getByRole('img')
+  const title = showcase.getByRole('heading', { level: 2 })
+  const cards = page.locator('#customers .customer-card')
+  const first = cards.first()
+  const last = cards.last()
+
+  await expect(first).toHaveCSS('background-image', /^linear-gradient/)
+  await artwork.scrollIntoViewIfNeeded()
+  await expect.poll(() => artwork.evaluate((image) => image.currentSrc)).toContain('product-scene-')
+  const desktop = await figure.boundingBox()
+  expect(desktop?.width).toBe(1024)
+  expect((await title.boundingBox())?.y).toBeLessThan(desktop.y + desktop.height)
+  expect((await first.boundingBox())?.y).toBe((await last.boundingBox())?.y)
+
+  await page.setViewportSize({ width: 320, height: 568 })
+  await expect.poll(() => artwork.evaluate((image) => image.currentSrc)).toContain('product-showcase-')
+  const mobile = await figure.boundingBox()
+  expect(mobile?.width).toBe(320)
+  expect(mobile.y).toBeGreaterThan((await title.boundingBox())?.y)
+  expect((await last.boundingBox())?.y).toBeGreaterThan((await first.boundingBox())?.y)
+  await expectLayoutToFit(page, '320px showcase and audience')
 })
 
 test('supports keyboard disclosure navigation and restores focus on Escape', async ({ page }) => {
@@ -103,6 +167,8 @@ test('opens, dismisses, and follows links in the mobile navigation', async ({ pa
   await menu.click()
   await expect(menu).toHaveAttribute('aria-expanded', 'true')
   await expect(pricing).toBeVisible()
+  // WebKit may leave focus on the document after a pointer click on a button.
+  await page.evaluate(() => { document.activeElement.blur() })
   await page.keyboard.press('Escape')
   await expect(menu).toBeFocused()
   await expect(menu).toHaveAttribute('aria-expanded', 'false')
@@ -284,6 +350,7 @@ test('loads one prioritized device image on Product', async ({ page }) => {
   await page.goto('/product/')
   const art = page.locator('.detail-hero figure img')
   await expect(art).toHaveAttribute('fetchpriority', 'high')
+  await expect(page.locator('.detail-hero figcaption')).toHaveCount(0)
   const current = await art.evaluate(async (image) => {
     await image.decode()
     return image.currentSrc
@@ -381,9 +448,10 @@ test('keeps market coverage informational and links to access and product inform
   await expect(page.locator('#commodities p')).toHaveText('Gold, Oil, Metals & More')
   await expect(page.locator('#crypto p')).toHaveText('Major Digital Assets')
   await expect(marketItems.locator('a')).toHaveCount(0)
-  await expect(page.locator('.market-status, .market-note')).toHaveCount(0)
+  await expect(page.locator('.market-status')).toHaveCount(5)
+  await expect(page.locator('.market-availability-note')).toBeVisible()
 
-  await page.getByRole('link', { name: 'Compare access options' }).click()
+  await page.getByRole('link', { name: 'View access options' }).click()
   await expect(page).toHaveURL(/\/pricing\/$/)
   await page.getByRole('link', { name: 'Institutional access' }).click()
   await expect(page).toHaveURL(/\/partnerships\/$/)

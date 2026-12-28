@@ -1,6 +1,7 @@
 import useFragmentFocus from '../components/layout/useFragmentFocus.js'
 import Navbar from '../components/layout/Navbar.jsx'
 import Footer from '../components/layout/Footer.jsx'
+import PhoneNavigation from '../components/layout/PhoneNavigation.jsx'
 import Hero from '../sections/Hero.jsx'
 import MarketCoverage from '../sections/MarketCoverage.jsx'
 import ProductShowcase from '../sections/ProductShowcase.jsx'
@@ -24,6 +25,7 @@ export default function Home() {
         <SubscriptionOverview />
       </main>
       <Footer />
+      <PhoneNavigation />
     </>
   )
 }

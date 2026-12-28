@@ -60,8 +60,9 @@ export default function Navbar() {
     if (!open && !expanded) return
 
     function dismissOnOutsideClick(event) {
-      if (!header.current.contains(event.target)) {
-        if (open && header.current.contains(document.activeElement)) {
+      const clickedBackdrop = open && event.target === header.current
+      if (clickedBackdrop || !header.current.contains(event.target)) {
+        if (open && (clickedBackdrop || header.current.contains(document.activeElement))) {
           toggle.current.focus({ preventScroll: true })
         }
         setOpen(false)
@@ -73,8 +74,27 @@ export default function Navbar() {
         !disclosure.current?.closest('li').contains(event.target)) setExpanded(null)
     }
 
+    function dismissOnEscape(event) {
+      if (event.key !== 'Escape' || event.defaultPrevented) return
+      event.preventDefault()
+
+      if (expanded) {
+        if (open || header.current.contains(document.activeElement)) {
+          disclosure.current?.focus({ preventScroll: true })
+        }
+        setExpanded(null)
+      } else {
+        toggle.current?.focus({ preventScroll: true })
+        setOpen(false)
+      }
+    }
+
     document.addEventListener('click', dismissOnOutsideClick)
-    return () => document.removeEventListener('click', dismissOnOutsideClick)
+    document.addEventListener('keydown', dismissOnEscape)
+    return () => {
+      document.removeEventListener('click', dismissOnOutsideClick)
+      document.removeEventListener('keydown', dismissOnEscape)
+    }
   }, [open, expanded])
 
   function closeAfterNavigation(event) {
@@ -91,19 +111,6 @@ export default function Navbar() {
     setExpanded(null)
   }
 
-  function handleKeyDown(event) {
-    if (event.key !== 'Escape' || (!open && !expanded)) return
-    event.preventDefault()
-
-    if (expanded) {
-      disclosure.current?.focus({ preventScroll: true })
-      setExpanded(null)
-    } else {
-      toggle.current?.focus({ preventScroll: true })
-      setOpen(false)
-    }
-  }
-
   function handleBlur(event) {
     const next = event.relatedTarget
     if (!next) return
@@ -118,12 +125,13 @@ export default function Navbar() {
   }
 
   function toggleMenu() {
+    if (open) toggle.current?.focus({ preventScroll: true })
     setOpen(!open)
     setExpanded(null)
   }
 
   return (
-    <header className="site-header" ref={header} onKeyDown={handleKeyDown} onBlur={handleBlur}
+    <header className="site-header" ref={header} onBlur={handleBlur}
       onFocus={(event) => { focusedControl.current = event.target }}>
       <nav className="container navbar" aria-label="Main navigation">
         <BrandLogo onClick={closeAfterNavigation} />

@@ -11,8 +11,8 @@ export default function SubscriptionOverview() {
     <section className="section-pad subscriptions" id="subscriptions" aria-labelledby="subscriptions-title" tabIndex={-1}>
       <span id="pricing" className="legacy-anchor" aria-hidden="true" />
       <div className="container subscription-layout">
-        <SectionHeading id="subscriptions-title" label="Accessible Financial Intelligence" title="Individual and institutional access">
-          Explore individual and institutional access to SIPAT’s financial research tools.
+        <SectionHeading id="subscriptions-title" label="Access update" title="Access options are being finalized">
+          Explore access paths for individual research and qualifying organizations. Member access, pricing and commercial terms are pending approval.
         </SectionHeading>
         <div className="subscription-options">
           <div className="subscription-types">
@@ -38,9 +38,11 @@ export default function SubscriptionOverview() {
           </div>
           <div className="plans-cta">
             <ActionLink href={subscriptionPlans || links.subscriptions.href} icon="arrow">
-              {subscriptionPlans ? 'View Subscription Plans' : 'Compare access options'}
+              {subscriptionPlans ? 'View Subscription Plans' : 'View access options'}
             </ActionLink>
-            {!subscriptionPlans && <p className="pending-note">Pricing and commercial terms are pending approval.</p>}
+            {!subscriptionPlans && (
+              <p className="pending-note">Member access is not open yet. Check access options for updates as details are confirmed.</p>
+            )}
           </div>
         </div>
       </div>

@@ -9,8 +9,9 @@ import { workflowDetails } from '../content/pages.js'
 export default function HowItWorks() {
   return (
     <ContentPage className="method-page" label={links.workflow.label} title="From raw data to clearer understanding."
-      description="Follow how SIPAT turns source information into a research assessment you can examine and interpret for yourself.">
-      <section className="detail-band section-pad" aria-labelledby="process-title">
+      description="Follow how SIPAT turns source information into a research assessment you can examine and interpret for yourself."
+      phoneAction={<ActionLink href="#workflow-steps" icon="arrow">Follow the workflow</ActionLink>}>
+      <section className="detail-band section-pad" id="workflow-steps" aria-labelledby="process-title" tabIndex={-1}>
         <div className="container process-wrap">
           <SectionHeading id="process-title" title="The intelligence workflow" />
           <WorkflowSteps details={workflowDetails} />

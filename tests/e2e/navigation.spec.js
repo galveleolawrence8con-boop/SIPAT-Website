@@ -155,13 +155,50 @@ test('footer link groups stay aligned at narrow and tablet widths', async ({ pag
     await page.setViewportSize({ width, height: 900 })
     const tops = await groups.evaluateAll(items => items.map(item => item.querySelector('a').getBoundingClientRect().top))
     expect(tops[1]).toBeCloseTo(tops[0])
-    if (width <= 385) expect(tops[2]).toBeGreaterThan(tops[0])
+    if (width < 768) expect(tops[2]).toBeGreaterThan(tops[0])
     else expect(tops[2]).toBeCloseTo(tops[0])
+  }
+})
+
+test('phone-specific page actions focus their destinations', async ({ page }) => {
+  for (const [route, action, target] of [
+    ['how-it-works', 'Follow the workflow', 'workflow-steps'],
+    ['pricing', 'Compare access options', 'access-options'],
+  ]) {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(`/${route}/`)
+    const link = page.getByRole('link', { name: action, exact: true })
+    await expect(link).toBeInViewport()
+    await link.click()
+    await expect(page).toHaveURL(`/${route}/#${target}`)
+    await expect(page.locator(`#${target}`)).toBeFocused()
+
+    await page.setViewportSize({ width: 768, height: 1024 })
+    await expect(link).toBeHidden()
   }
 })
 
 test.describe('touch disclosures', () => {
   test.use({ hasTouch: true, reducedMotion: 'no-preference' })
+
+  test('restores menu focus after a backdrop tap or the Close button', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+    const panel = page.locator('#primary-menu')
+    const product = panel.getByRole('link', { name: 'Product', exact: true })
+
+    await menu(page).tap()
+    await product.focus()
+    await page.locator('.menu-toggle').tap()
+    await expect(menu(page)).toBeFocused()
+    await expect(panel).toHaveAttribute('inert', '')
+
+    await menu(page).tap()
+    await product.focus()
+    await page.touchscreen.tap(12, 830)
+    await expect(menu(page)).toBeFocused()
+    await expect(panel).toHaveAttribute('inert', '')
+  })
 
   for (const [width, height] of [[390, 844], [768, 1024], [844, 390]]) {
     test(`switches from Product to Markets on the first tap at ${width}px`, async ({ page }) => {

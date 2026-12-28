@@ -4,9 +4,9 @@ The SIPAT Corporate Website introduces APTIVARA Technologies’ financial market
 
 - `components/layout/` contains the sticky header and footer. The header shares links and nested disclosures across desktop and mobile.
 - `components/ui/` contains the shared wordmark, action links, section headings and SVG line icons.
-- `sections/` owns each homepage section. The product device graphic is a static illustration with a visible caption.
+- `sections/` owns each homepage section. The product artwork labels sample data on both device screens and includes descriptive alt text.
 - `content/homepage.js` centralizes repeated section copy. `config/site.js` centralizes navigation, ownership and the approved external destination slots.
-- `index.css` imports the design tokens, global CSS, component CSS and section CSS. Shared page gutters and fluid section spacing set the homepage rhythm. Breakpoints live with the relevant component or section.
+- `index.css` imports the design tokens, global styles, component styles, and page and section styles. `main.jsx` loads `styles/phone.css` after the base stylesheet so Vite serves both in development and the phone rules take precedence where they apply.
 - `assets/branding/`, `assets/images/` and `assets/fonts/` hold bundled artwork and typefaces. `public/` holds stable filenames such as the favicon and crawler text. The hero’s responsive preload in `index.html` shares its candidates and sizes with `Hero.jsx`. Vite resolves both to the built files.
 
 ## Navigation
@@ -18,6 +18,12 @@ Product and Markets are direct route links. Their adjacent chevrons disclose rel
 The corporate site uses regular external links for the Member System. Configure its approved destinations in `src/config/site.js`. Member authentication, account management, billing and dashboards live outside this application.
 
 Responsive layout and interaction references used in this pass include [web.dev Learn Responsive Design](https://web.dev/learn/design/), the [WAI disclosure navigation pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/), [WCAG 2.2](https://www.w3.org/TR/WCAG22/) and [MDN’s reduced-motion guidance](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion).
+
+## Phone layout
+
+The phone layout applies below `48rem` (768 CSS pixels at the default 16px font size). It also applies below `62rem` (992px) when the screen is at most `30rem` (480px) tall and the primary pointer is coarse. That second condition covers wider phones in landscape. From `40rem` (640px) in the short touch layout, the hero can place copy and photography side by side.
+
+All layouts share the same routes and semantic content. On phones, the homepage presents Forex first, stacks the product copy above the artwork, and uses a vertical workflow. How It Works and Pricing expose phone-specific jump links to their first content sections. The menu closes with its button, a backdrop tap, or Escape and restores focus to the appropriate control.
 
 ## Public sitemap
 

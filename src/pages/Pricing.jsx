@@ -11,8 +11,9 @@ export default function Pricing() {
   return (
     <ContentPage className="pricing-page" label={links.subscriptions.label} title="Access options are being finalized."
       description="SIPAT is preparing access for individuals and for qualifying organizations. Compare who each option is intended to serve."
+      phoneAction={<ActionLink href="#access-options" icon="arrow">Compare access options</ActionLink>}
       introAction={<ActionLink href={links.product.href} icon="arrow" variant="secondary">Explore the product</ActionLink>}>
-      <section className="detail-band section-pad" aria-labelledby="access-title">
+      <section className="detail-band section-pad" id="access-options" aria-labelledby="access-title" tabIndex={-1}>
         <div className="container">
           <SectionHeading id="access-title" title="Compare access options" />
           <div className="access-options">

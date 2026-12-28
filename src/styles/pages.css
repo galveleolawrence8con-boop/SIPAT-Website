@@ -80,10 +80,9 @@
   min-width: 0;
   padding-bottom: var(--space-sm);
 }
-.factor-list svg { display: block; width: 2rem; height: 2rem; margin-bottom: var(--space-sm); color: var(--lime); }
-@container (width < 46rem) {
-  .factor-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); }
-}
+.factor-heading { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-sm); }
+.factor-heading > svg { margin: 0; color: var(--lime); }
+.factor-heading > h3 { text-wrap: wrap; }
 
 .research-tools, .forex-pairs, .access-options dl { margin: 0; }
 .research-tools > div, .forex-pairs > div {
@@ -300,7 +299,6 @@
   .partnerships-page .detail-hero h1 { font-size: calc(var(--title-page) * 1.06); }
   .roadmap-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--section-gap); align-items: center; }
   .roadmap-grid { margin-top: 0; }
-  .product-page .detail-hero-grid { grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); }
 }
 
 @container (min-width: 75rem) {

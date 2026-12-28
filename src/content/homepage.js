@@ -8,9 +8,9 @@ export const markets = [
 
 export const productCapabilities = [
   'Forex market scanner',
-  'Explainable analytical scores',
-  'AI-assisted market insights',
-  'Currency insights and research sources',
+  'Explainable rule-based assessments',
+  'AI-assisted explanations',
+  'Currency insights and sources',
 ]
 
 export const workflow = [
@@ -21,9 +21,9 @@ export const workflow = [
 ]
 
 export const customerSegments = [
-  { icon: 'person', title: 'Beginner Traders', text: 'Understand market context with guided research and clear explanations.' },
-  { icon: 'bars', title: 'Seasoned Traders', text: 'Compare analytical factors and assess market context efficiently.' },
-  { icon: 'crown', title: 'Professional Traders', text: 'Review detailed market factors in a structured research process.' },
+  { icon: 'person', title: 'New to market research', text: 'Learn how economic, technical and market factors fit together.' },
+  { icon: 'bars', title: 'Independent researchers', text: 'Compare the factors behind market conditions and explore their context.' },
+  { icon: 'crown', title: 'Professional teams', text: 'Review structured market research as part of a broader analysis process.' },
 ]
 
 export const subscriptions = [

@@ -19,9 +19,9 @@ export default function Hero() {
       </picture>
       <div className="container hero-inner">
         <div className="hero-copy">
-          <p className="section-label hero-label">AI-powered market intelligence</p>
+          <p className="section-label hero-label">Explainable market research</p>
           <h1 id="hero-title">{site.tagline}</h1>
-          <p className="hero-description">Transform complex financial data into clear, actionable insights through explainable analytics and artificial intelligence.</p>
+          <p className="hero-description">SIPAT organizes market data and research factors into a clear, explainable view—so you can assess the evidence and make your own decisions.</p>
           <div className="hero-actions">
             <ActionLink href={links.product.href} icon="arrow">Explore SIPAT</ActionLink>
             <ActionLink href={links.workflow.href} variant="secondary" icon="arrow">See how it works</ActionLink>
