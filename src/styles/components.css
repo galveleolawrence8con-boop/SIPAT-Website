@@ -197,7 +197,7 @@ html:has(.nav-menu[data-open='true']) { overflow-y: hidden; }
   .nav-link-row > a { white-space: nowrap; }
   .nav-submenu {
     position: absolute;
-    inset: calc(100% + .4rem) auto auto -.7rem;
+    inset: 100% auto auto -.7rem;
     max-height: calc(100dvh - var(--header-height) - 1rem);
     overflow-y: auto;
     overscroll-behavior: contain;

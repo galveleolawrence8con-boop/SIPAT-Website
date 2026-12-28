@@ -89,6 +89,23 @@ test('keyboard focus fits inside the first and last dropdown rows', async ({ pag
   }
 })
 
+test('desktop dropdowns open on hover and close when the pointer leaves', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await page.goto('/')
+
+  const product = page.locator('.nav-item').filter({ has: disclosure(page, 'Product') })
+  const button = disclosure(page, 'Product')
+  const submenu = page.locator('#nav-product')
+
+  await product.hover()
+  await expect(button).toHaveAttribute('aria-expanded', 'true')
+  await expect(submenu).toBeVisible()
+
+  await page.locator('.site-header .brand').hover()
+  await expect(button).toHaveAttribute('aria-expanded', 'false')
+  await expect(submenu).toBeHidden()
+})
+
 test('enlarging text switches to a usable compact menu and preserves keyboard focus', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 768 })
   await page.goto('/')

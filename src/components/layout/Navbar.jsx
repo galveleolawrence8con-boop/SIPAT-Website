@@ -139,7 +139,12 @@ export default function Navbar() {
               const isExpanded = expanded === submenuId
 
               return (
-                <li className="nav-item" key={href}>
+                <li className="nav-item" key={href}
+                  onMouseEnter={() => { if (desktop && submenu) setExpanded(submenuId) }}
+                  onMouseLeave={(event) => {
+                    if (desktop && expanded === submenuId &&
+                      !event.currentTarget.contains(document.activeElement)) setExpanded(null)
+                  }}>
                   <div className="nav-link-row">
                     <a href={href} aria-current={currentPage === href ? 'page' : undefined}
                       data-current={(!hasPrimaryPage && submenu?.some((item) => item.href === active)) || undefined}
