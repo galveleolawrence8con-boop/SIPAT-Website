@@ -1,5 +1,18 @@
 # SIPAT quality assessment
 
+## Phase 3 brand refinement against `448d13b`
+
+Reviewed both SIPAT guides, the embedded homepage reference, Phase 2 QA and the original `6953603` site. The visual review covers all 13 requested areas. The local gallery at `output/playwright/phase3-448d13b/comparison.html` pairs the Phase 2 and Phase 3 sections at 390, 768 and 1440px and can display the original alongside them.
+
+| Check | Result |
+| --- | --- |
+| Lint, build and regression | `npm run lint`, `npm run build` and all 60 existing Playwright tests passed on Node.js 22.24.0. Chromium 156 ran the configured suite. |
+| Layout and interaction | Edge 159 passed 162 page and viewport checks from 320 to 3440px, including landscape and enlarged text. No checked layout overflowed or logged browser errors. Chromium verified the updated CTA destinations and focus on the Equities fragment. |
+| Typography and contrast | The Pricing heading kept its height across all 11 widths with a simulated 450ms font delay. Measured layout shift reached 0.0012 or less in that probe. Sampled solid-background text reached at least 6.14:1. |
+| Preservation | All 10 image files matched the Phase 2 bytes and production output. Rendered copy, link labels and destinations, IDs, metadata, image alt text and disabled action descriptions matched Phase 2. |
+
+The Markets roadmap keeps its disclosure beside the asset grid on desktop and above it on narrower layouts. The Pricing hero uses the original left-aligned text composition with a font-stable measure. The footer retains its existing columns and shared gutters. Firefox, Safari, physical-device and manual screen-reader checks are pending.
+
 ## Phase 2 UI refinement against `edfe901`
 
 Reviewed the December 2026 SIPAT Team Task Implementation Guide, the Product Familiarization Guide and its embedded homepage mockup, the repository documentation, the prior QA report for `6953603`, and the Phase 1 screenshots. The homepage keeps the mockup's layout sequence and the current approved artwork. The six-route scope in the current brief carries forward the navigation implemented after the original homepage-only guide. No newer approved subpage composition was located.

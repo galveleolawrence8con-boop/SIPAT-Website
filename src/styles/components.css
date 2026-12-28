@@ -186,7 +186,7 @@ a:is(.action, .section-link):active { transform: translateY(1px); }
   .footer-links > div:last-child ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-md); }
 }
 @container (min-width: 48rem) {
-  .footer-main { grid-template-columns: clamp(13rem, 24cqi, 20rem) minmax(0, 1fr); }
+  .footer-main { grid-template-columns: clamp(13rem, 22cqi, 18.5rem) minmax(0, 1fr); }
 }
 
 html:has(.nav-menu[data-open='true']) { overflow-y: hidden; }

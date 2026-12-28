@@ -12,7 +12,7 @@ export default function Product() {
       description={`SIPAT is a financial market intelligence product from ${site.owner}. Its research workspace is designed to bring together market evidence and make the reasoning behind each assessment easier to follow.`}
       introAction={<ActionLink href="#analysis" icon="arrow">Explore the analytical factors</ActionLink>}
       introSide={<ProductVisual loading="eager" sizes="(min-width: 58rem) min(53vw, 50rem), min(90vw, 50rem)" />}>
-      <section className="detail-band section-pad" id="analysis" aria-labelledby="analysis-title" tabIndex={-1}>
+      <section className="detail-band section-pad analysis-section" id="analysis" aria-labelledby="analysis-title" tabIndex={-1}>
         <div className="container">
           <SectionHeading id="analysis-title" title="Five perspectives on a market">
             Reviewing several kinds of evidence helps surface where market drivers agree and where they conflict.
@@ -33,8 +33,8 @@ export default function Product() {
             These capabilities describe the product direction. Feature and data availability depend on the confirmed release.
           </SectionHeading>
           <dl className="research-tools">
-            {researchCapabilities.map(({ title, text }) => (
-              <div key={title}><dt>{title}</dt><dd>{text}</dd></div>
+            {researchCapabilities.map(({ icon, title, text }) => (
+              <div key={title}><dt><Icon name={icon} /><span>{title}</span></dt><dd>{text}</dd></div>
             ))}
           </dl>
           <aside className="research-note">
@@ -44,7 +44,7 @@ export default function Product() {
           </aside>
           <div className="detail-actions">
             <ActionLink href={links.subscriptions.href} icon="arrow">View access options</ActionLink>
-            <a className="section-link" href={links.markets.href}>Explore market coverage <Icon name="arrow" /></a>
+            <ActionLink href={links.markets.href} variant="secondary" icon="arrow">Explore market coverage</ActionLink>
           </div>
         </div>
       </section>

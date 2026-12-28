@@ -25,7 +25,7 @@ export default function Markets() {
       <section className="forex-focus section-pad" id={forex.id} aria-labelledby="forex-title" tabIndex={-1}>
         <div className="container editorial-split">
           <div>
-            <span className="forex-icon"><Icon name={forex.icon} /></span>
+            <Icon name={forex.icon} className="forex-icon" />
             <SectionHeading id="forex-title" label="Initial market focus" title={forex.title}>
               SIPAT is designed to help researchers compare currency pairs and interpret the factors driving them.
             </SectionHeading>
@@ -40,8 +40,8 @@ export default function Markets() {
           </div>
         </div>
       </section>
-      <section className="detail-band section-pad" aria-labelledby="roadmap-title">
-        <div className="container">
+      <section className="detail-band section-pad roadmap-section" aria-labelledby="roadmap-title">
+        <div className="container roadmap-layout">
           <div>
             <SectionHeading id="roadmap-title" title="Expansion roadmap">
               Coverage for these asset classes is planned. Timing and supported instruments are pending.

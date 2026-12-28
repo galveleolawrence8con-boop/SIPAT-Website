@@ -3,7 +3,7 @@ import Icon from './Icon.jsx'
 
 export default function WorkflowSteps({ details }) {
   return (
-    <ol className={details ? 'workflow-grid method-steps' : 'workflow-grid'} role="list">
+    <ol className={details ? 'workflow-grid method-steps' : 'workflow-grid workflow-overview'} role="list">
       {workflow.map(({ icon, title, text }, index) => (
         <li className="workflow-step" key={title}>
           <div className="workflow-symbol"><Icon name={icon} /></div>

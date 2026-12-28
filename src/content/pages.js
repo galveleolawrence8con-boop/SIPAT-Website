@@ -7,10 +7,10 @@ export const analyticalFactors = [
 ]
 
 export const researchCapabilities = [
-  { title: 'Dashboard and scanner', text: 'Browse assets and identify markets for closer research.' },
-  { title: 'Asset scorecards and historical scores', text: 'Inspect which factors contribute to an assessment and compare how those inputs change over time.' },
-  { title: 'Currency strength', text: 'Compare relative strength across currencies before looking more closely at individual pairs.' },
-  { title: 'Economic calendar and central bank intelligence', text: 'Put scheduled releases and policy decisions in context.' },
+  { icon: 'bars', title: 'Dashboard and scanner', text: 'Browse assets and identify markets for closer research.' },
+  { icon: 'database', title: 'Asset scorecards and historical scores', text: 'Inspect which factors contribute to an assessment and compare how those inputs change over time.' },
+  { icon: 'trend', title: 'Currency strength', text: 'Compare relative strength across currencies before looking more closely at individual pairs.' },
+  { icon: 'calendar', title: 'Economic calendar and central bank intelligence', text: 'Put scheduled releases and policy decisions in context.' },
 ]
 
 export const marketDescriptions = {

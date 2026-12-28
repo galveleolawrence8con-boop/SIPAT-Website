@@ -44,6 +44,7 @@
   --space-lg: 1.5rem;
   --space-xl: 2rem;
   --section-space: clamp(2.75rem, 1.7rem + 3.1vw, 4.75rem);
+  --section-spacious: clamp(3rem, 2.25rem + 3.7vw, 6rem);
   --section-compact: clamp(2.25rem, 1.35rem + 2.65vw, 3.75rem);
   --section-gap: clamp(1.5rem, 3.4vw, 3.25rem);
   --item-gap: clamp(1rem, 1.8vw, 1.5rem);
