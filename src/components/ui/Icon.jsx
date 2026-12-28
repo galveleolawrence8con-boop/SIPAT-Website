@@ -25,7 +25,12 @@ export default function Icon({ name, className }) {
     <svg className={className} width="24" height="24" viewBox="0 0 24 24"
       fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round"
       aria-hidden="true" focusable="false">
-      <path d={paths[name]} />
+      {name === 'exchange' ? (
+        <>
+          <path d={paths.arrow} transform="translate(0 -5)" />
+          <path d={paths.arrow} transform="translate(24 29) rotate(180)" />
+        </>
+      ) : <path d={paths[name]} />}
     </svg>
   )
 }

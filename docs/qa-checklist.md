@@ -1,5 +1,58 @@
 # SIPAT quality assessment
 
+## Phase 4 visual review against `bb5261d`
+
+28 December 2026 · Local review on `feature/ui-ux-refinement`. Open `output/playwright/phase4-bb5261d/comparison.html` locally. It pairs 28 captures per build and includes 10 additional interaction and text enlargement captures. Full pages use 390, 768 and 1440px. The two sections also have 320 and 3440px comparisons.
+
+The design choices in this pass are the Forex symbol mapping and the contained inquiry panel. The guides specify brand and accessibility requirements. They do not specify these two subpage compositions. No release approval is implied.
+
+### Guide review
+
+Team references are to the SIPAT Team Task Implementation Guide. Product references are to the SIPAT Product Familiarization Guide.
+
+| Item | Status | Evidence or decision |
+| --- | --- | --- |
+| Brand colors | Compliant | Team 001, Product 09. The six brand tokens are unchanged. Both areas reuse lime, surface and line tokens. |
+| Typography | Compliant | Product 09. Space Grotesk remains the interface font. IBM Plex Mono remains available for financial figures and is used for the currency example. |
+| Logo | Compliant | Team 004. The original WebP, favicon and proportional sizing are intact. |
+| Image integrity | Compliant | Team 004. All ten images match `6953603`, Phase 3 and the production output. |
+| Icon source approval | Unable to verify | Team 004. The existing inline set is documented in the asset inventory. Bars, paired copies of the arrow and the eye use its existing paths. The preferred dollar and globe are absent. Formal approval of individual symbols is undocumented. |
+| Homepage order | Compliant | Team 003 and Appendix D. Header, hero, markets, product, workflow, audiences, access and footer remain in sequence. |
+| Navigation structure | Requires team approval | Team 003 specifies homepage anchors for the hero and navigation. The six-page brief retains the original navigation, existing anchors and standalone links. |
+| Existing route scope | Requires team approval | Team section 1 and Appendix B describe one public page. Product 08 describes a broader visitor journey. The six existing entries remain unchanged as directed. |
+| Button states | Compliant | Team 003. View access options links to Pricing. The inquiry action has a visible explanation, no href and an accessible description. |
+| Responsive design | Compliant | Team 003 and 006. Tested layouts reflow across the requested widths. With enlarged text below 20rem of available width, descriptions use the panel width to avoid splitting words. |
+| Financial disclosures | Compliant | Product 01, 02 and 05. Independent judgment, the hypothetical scenario, illustration captions and research disclaimer remain intact. |
+| Product claims | Compliant | Product 05–07. No new copy, prices, performance claims or data. Operational verification and publication clearance remain with the product team. |
+| Release qualifications | Compliant | Team 003, Product 01 and 08. Initial Forex focus, release confirmation, roadmap and pending terms are unchanged. |
+| Unavailable functionality | Requires team approval | Team 003 and Product 08. Official member, subscription and inquiry destinations are missing. Their disabled states are appropriate for review. External handoff remains unverified. |
+| Minimalist direction | Compliant | Product 09. The panel uses a single bordered surface. No patterns, added effects or animation. |
+
+### Verification
+
+- Node 22.24.0, npm 10.9.9. Lint, Vite production build, `git diff --check` and all 60 existing Playwright Chromium tests passed. The temporary baseline bundle was archived after ESLint scanned its generated JavaScript. The lint configuration and tests are unchanged.
+- Chromium 156 and Edge 159 each checked 138 layouts across six pages at 320, 360, 375, 390, 575, 576, 735, 736, 768, 844 (landscape), 991, 992, 1024, 1280, 1440, 1920, 2560 and 3440px, plus 200% root text at 320, 390, 768, 1024 and 1440px. No detected overflow, clipping, selected component overlaps, missing targets, failed assets or browser errors.
+- Checked heading order, control names, decorative SVGs, disabled semantics, keyboard focus, menu dismissal, mobile navigation, reduced motion and smooth fragment scrolling. The smallest sampled text contrast on a solid background was 6.14:1. Lime against the panel measured 11.23:1. The photographic hero was visually reviewed. These checks do not establish full accessibility compliance.
+- Compared text, metadata, IDs, links, image alt text and disabled descriptions on every route. All matched. Home, Product, How It Works and Pricing captures were byte-identical at all three comparison widths. The Pricing font-swap regression passed.
+- Local artifacts under `output/playwright/phase4-bb5261d/` include `preservation.json`, the two browser matrices and interaction results in `after/`, and Lighthouse JSON reports. Firefox and WebKit engines were unavailable. Native Safari, physical devices, manual assistive technology, production hosting and live handoffs remain unverified.
+
+### Local Lighthouse results
+
+Lighthouse 13.9.1 tested Vite production previews in headless Chromium 156. The table uses the final mobile and desktop runs with other browser testing stopped. Each pair is mobile / desktop. All 12 audits returned 100 for Accessibility, 100 for Best Practices and 66 for SEO. The only failed SEO audit was crawlability due to the intentional review-only `noindex`.
+
+| Route | Performance | LCP (s) | CLS | TBT (ms) |
+| --- | --- | --- | --- | --- |
+| Home | 97 / 100 | 1.744 / 0.333 | 0 / 0.00021 | 172 / 43 |
+| Product | 87 / 100 | 1.579 / 0.356 | 0 / 0.00483 | 493 / 15 |
+| Markets | 95 / 100 | 1.514 / 0.212 | 0 / 0.00037 | 255 / 30 |
+| How It Works | 92 / 100 | 0.777 / 0.223 | 0 / 0.00206 | 362 / 37 |
+| Pricing | 93 / 100 | 1.484 / 0.216 | 0.00360 / 0.00021 | 306 / 10 |
+| Partnerships | 94 / 100 | 1.465 / 0.216 | 0.05383 / 0.00021 | 250 / 39 |
+
+The earlier six-route Chrome run reported 100 Performance across all pages. The browser and load conditions differ. In fresh Phase 3 spot checks, mobile Performance was 96 on Markets, 96 on Partnerships and 95 on Pricing. Both profiles had matching CLS before and after on these routes. The largest mobile shift was in the existing collaboration section. In a separate 450ms delayed-font check, the Pricing heading retained its height at all 11 widths. The largest measured shift was 0.00140.
+
+Mobile CPU timing varied. Product had 493ms TBT in the final suite. In a separate comparison with alternating build order, Phase 3 scored 97 twice (165 and 162ms TBT). Phase 4 scored 96 and 98 (208 and 137ms). The initial slowdown did not repeat consistently. Partnerships scored 95 before and 88 after in a further mobile comparison (231 and 425ms TBT). The slower trace included a 495ms task Lighthouse could not attribute and a longer shared script task. Confirm mobile performance on representative hardware before release. The available timings do not isolate a cause. See `lighthouse-final/`, `lighthouse-recheck/` and `lighthouse-results.json` in the local evidence folder.
+
 ## Phase 3 brand refinement against `448d13b`
 
 Reviewed both SIPAT guides, the embedded homepage reference, Phase 2 QA and the original `6953603` site. The visual review covers all 13 requested areas. The local gallery at `output/playwright/phase3-448d13b/comparison.html` pairs the Phase 2 and Phase 3 sections at 390, 768 and 1440px and can display the original alongside them.

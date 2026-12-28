@@ -32,9 +32,18 @@ export default function Markets() {
           </div>
           <div>
             <dl className="forex-pairs">
-              <div><dt>Major pairs</dt><dd>Pairs that include the US dollar and another widely traded currency.</dd></div>
-              <div><dt>Minor pairs</dt><dd>Pairs of widely traded currencies that exclude the US dollar.</dd></div>
-              <div><dt>Exotic pairs</dt><dd>Pairs that include a less widely traded currency.</dd></div>
+              <div>
+                <dt><Icon name="bars" />Major pairs</dt>
+                <dd>Pairs that include the US dollar and another widely traded currency.</dd>
+              </div>
+              <div>
+                <dt><Icon name="exchange" />Minor pairs</dt>
+                <dd>Pairs of widely traded currencies that exclude the US dollar.</dd>
+              </div>
+              <div>
+                <dt><Icon name="eye" />Exotic pairs</dt>
+                <dd>Pairs that include a less widely traded currency.</dd>
+              </div>
             </dl>
             <p className="detail-note">Exact supported pairs and data availability are subject to release confirmation.</p>
           </div>
