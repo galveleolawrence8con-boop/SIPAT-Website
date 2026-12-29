@@ -4,6 +4,7 @@ import ProductVisual from '../components/ui/ProductVisual.jsx'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
 import { links } from '../config/site.js'
 import { productCapabilities } from '../content/homepage.js'
+import { analyticalFactors } from '../content/pages.js'
 
 const showcaseTabs = [
   {
@@ -16,15 +17,15 @@ const showcaseTabs = [
     id: 'scanner',
     label: 'Forex Scanner',
     title: 'Explore Forex coverage.',
-    description: 'Browse research across Major, Minor, and Exotic currency pairs.',
+    description: 'SIPAT’s initial Forex focus covers major, minor, and exotic currency pair categories.',
     details: ['Major pairs', 'Minor pairs', 'Exotic pairs'],
   },
   {
     id: 'factors',
     label: 'Factor Detail',
     title: 'Understand what shapes the view.',
-    description: 'Review fundamental, technical, institutional, and sentiment factors.',
-    details: ['Fundamental', 'Technical', 'Institutional', 'Sentiment'],
+    description: 'See the five perspectives SIPAT uses to organize market evidence.',
+    details: analyticalFactors.map(({ title }) => title),
   },
 ]
 
@@ -34,8 +35,8 @@ export default function ProductShowcase() {
 
   function handleTabKeyDown(event, index) {
     let nextIndex
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % showcaseTabs.length
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + showcaseTabs.length) % showcaseTabs.length
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % showcaseTabs.length
+    if (event.key === 'ArrowLeft') nextIndex = (index - 1 + showcaseTabs.length) % showcaseTabs.length
     if (event.key === 'Home') nextIndex = 0
     if (event.key === 'End') nextIndex = showcaseTabs.length - 1
     if (nextIndex === undefined) return

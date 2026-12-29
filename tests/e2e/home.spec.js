@@ -73,6 +73,8 @@ test('keeps mobile homepage tile text and spacing consistent', async ({ page }) 
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
 
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('font-size', '24px')
+  await expect(page.getByRole('tabpanel', { name: 'Product Preview' }).getByRole('heading')).toHaveCSS('font-size', '16px')
   const metrics = await page.evaluate(() => {
     const textSelectors = [
       '.hero-description',
@@ -86,7 +88,7 @@ test('keeps mobile homepage tile text and spacing consistent', async ({ page }) 
       '.pending-note',
     ]
     const fontSizes = textSelectors.map((selector) => getComputedStyle(document.querySelector(selector)).fontSize)
-    const tiles = [...document.querySelectorAll('.market-item, .customer-card')]
+    const tiles = [...document.querySelectorAll('.market-item, .customer-card, .product-tab-panel:not([hidden])')]
     return {
       fontSizes,
       tilePadding: tiles.map((tile) => getComputedStyle(tile).padding),
@@ -116,17 +118,30 @@ test('mobile header actions and product showcase tabs are accessible and usable'
   const signIn = header.getByRole('link', { name: 'Sign In', exact: true })
   await expect(signIn).toBeVisible()
   await expect(signIn).toHaveAttribute('aria-disabled', 'true')
+  const signInBounds = await signIn.boundingBox()
+  expect(signInBounds.width).toBeGreaterThanOrEqual(44)
+  expect(signInBounds.height).toBeGreaterThanOrEqual(44)
+  expect(signInBounds.x + signInBounds.width).toBeLessThan(menuBounds.x)
+  await menuButton.click()
+  await expect(signIn).toHaveCount(1)
+  await expect(signIn).toHaveAccessibleDescription('Member access pending')
+  await expect(header.locator('.nav-account-status')).toHaveCSS('clip-path', 'none')
+  await page.keyboard.press('Escape')
 
   const tabs = page.getByRole('tablist', { name: 'Product showcase views' })
   const previewTab = tabs.getByRole('tab', { name: 'Product Preview' })
   await expect(previewTab).toHaveAttribute('aria-selected', 'true')
   await previewTab.focus()
+  await page.keyboard.press('ArrowDown')
+  await expect(previewTab).toHaveAttribute('aria-selected', 'true')
   await page.keyboard.press('ArrowRight')
   await expect(tabs.getByRole('tab', { name: 'Forex Scanner' })).toHaveAttribute('aria-selected', 'true')
   await expect(page.getByRole('tabpanel', { name: 'Forex Scanner' })).toContainText('Major pairs')
   await page.keyboard.press('ArrowRight')
   await expect(tabs.getByRole('tab', { name: 'Factor Detail' })).toHaveAttribute('aria-selected', 'true')
-  await expect(page.getByRole('tabpanel', { name: 'Factor Detail' })).toContainText('Fundamental')
+  const factorPanel = page.getByRole('tabpanel', { name: 'Factor Detail' })
+  await expect(factorPanel.getByRole('listitem')).toHaveCount(5)
+  await expect(factorPanel).toContainText('Economic context')
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 })
     const tabBar = await tabs.boundingBox()
@@ -298,7 +313,9 @@ test('links the product and workflow previews to their detail pages', async ({ p
   await expect(page).toHaveURL(/\/how-it-works\/$/)
 })
 
-test('a direct product fragment stays below the sticky header after refresh', async ({ page }) => {
+test('a direct product fragment stays below the sticky header after fonts load', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+
   async function expectProductInView() {
     await expect.poll(() => page.evaluate(() => {
       const product = document.getElementById('product')
@@ -309,10 +326,30 @@ test('a direct product fragment stays below the sticky header after refresh', as
     })).toBe(true)
   }
 
-  await page.goto('/#product')
-  await expectProductInView()
-  await page.reload()
-  await expectProductInView()
+  for (const navigate of [
+    () => page.goto('/#product', { waitUntil: 'domcontentloaded' }),
+    () => page.reload({ waitUntil: 'domcontentloaded' }),
+  ]) {
+    let releaseFont
+    const fontReady = new Promise((resolve) => { releaseFont = resolve })
+    const fontPattern = '**/space-grotesk-*.woff2'
+    async function holdFont(route) {
+      await fontReady
+      await route.continue()
+    }
+
+    await page.route(fontPattern, holdFont)
+    try {
+      await navigate()
+      await expect(page.locator('#product')).toBeFocused()
+      releaseFont()
+      await page.evaluate(() => document.fonts.ready)
+      await expectProductInView()
+    } finally {
+      releaseFont()
+      await page.unroute(fontPattern, holdFont)
+    }
+  }
 })
 
 test('keeps Markets current on direct HTML and section visits', async ({ page }) => {

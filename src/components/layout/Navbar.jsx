@@ -194,10 +194,10 @@ export default function Navbar() {
           <div className="nav-actions">
             {memberLinks.map(({ label, href, variant }) => (
               <ActionLink key={label} href={href} variant={variant}
-                onClick={closeAfterNavigation} describedBy="nav-account-status">{label}</ActionLink>
+                onClick={closeAfterNavigation} describedBy={!href ? 'nav-account-status' : undefined}>{label}</ActionLink>
             ))}
             {memberLinks.some(({ href }) => !href) && (
-              <small id="nav-account-status" className="sr-only">Member access pending</small>
+              <small id="nav-account-status" className="sr-only nav-account-status">Member access pending</small>
             )}
           </div>
         </div>

@@ -12,10 +12,28 @@ export default function useFragmentFocus() {
       const target = fragmentTarget(window.location)
       target?.scrollIntoView({ behavior: 'instant' })
       target?.focus({ preventScroll: true })
+      return target
     }
 
-    focusTarget()
+    let disposed = false
+    const initialTarget = focusTarget()
+    const initialScroll = window.scrollY
+
+    if (initialTarget && document.fonts.status === 'loading') {
+      document.fonts.ready.then(() => {
+        if (disposed || document.activeElement !== initialTarget || window.scrollY !== initialScroll) return
+
+        const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0
+        if (initialTarget.getBoundingClientRect().top < headerBottom) {
+          initialTarget.scrollIntoView({ behavior: 'instant' })
+        }
+      })
+    }
+
     window.addEventListener('hashchange', focusTarget)
-    return () => window.removeEventListener('hashchange', focusTarget)
+    return () => {
+      disposed = true
+      window.removeEventListener('hashchange', focusTarget)
+    }
   }, [])
 }
