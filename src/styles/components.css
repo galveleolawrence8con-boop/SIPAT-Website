@@ -152,8 +152,7 @@ a:is(.action, .section-link):active { transform: translateY(1px); }
   gap: var(--section-gap);
   padding-bottom: var(--space-xl);
 }
-.footer-brand p { max-width: 28ch; color: var(--muted); font-size: var(--text-link); }
-.footer-brand .footer-tagline { margin: var(--space-sm) 0 var(--space-xs); color: var(--porcelain); font-size: 1.125rem; font-weight: 650; }
+.footer-brand p { max-width: 28ch; margin-top: var(--space-sm); color: var(--muted); font-size: var(--text-link); }
 .footer-links {
   display: grid;
   grid-template-columns: 1fr 1fr minmax(max-content, 1.15fr);
@@ -173,6 +172,7 @@ a:is(.action, .section-link):active { transform: translateY(1px); }
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--space-xs) var(--space-lg);
   padding-top: var(--space-lg);
@@ -180,6 +180,8 @@ a:is(.action, .section-link):active { transform: translateY(1px); }
   color: var(--muted);
   font-size: var(--text-small);
 }
+.footer-signature { color: var(--porcelain); font-size: var(--text-link); font-weight: 600; }
+.footer-signature strong { margin-inline-end: .35em; color: var(--lime); font-weight: 700; }
 @container (width < 26.25rem) {
   .footer-links { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr)); }
   .footer-links > div:last-child { grid-column: 1 / -1; }

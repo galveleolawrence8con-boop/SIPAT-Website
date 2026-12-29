@@ -2,7 +2,6 @@ const paths = {
   arrow: 'M3 12h17m-6-6 6 6-6 6',
   home: 'm3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10',
   chevron: 'm6 9 6 6 6-6',
-  play: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm-2.5-14 6 4-6 4V8Z',
   candlesticks: 'M5 3v4m0 9v5m-2-14h4v9H3zM12 1v3m0 9v5m-2-14h4v9h-4zM19 5v5m0 8v5m-2-13h4v8h-4z',
   bars: 'M2 21h20M4 17v-5h4v5zM10 17V8h4v9zM16 17V3h4v14z',
   trend: 'm2 20 7-8 5 3 7-10m-6 0h6v6',

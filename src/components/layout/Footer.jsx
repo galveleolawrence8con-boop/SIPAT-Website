@@ -15,7 +15,6 @@ export default function Footer() {
       <div className="container footer-main">
         <div className="footer-brand">
           <BrandLogo />
-          <p className="footer-tagline">{site.tagline}</p>
           <p>Explainable financial market intelligence.</p>
         </div>
         <nav className="footer-links" aria-label="Footer navigation">
@@ -32,7 +31,7 @@ export default function Footer() {
         </nav>
       </div>
       <div className="container footer-bottom">
-        <p>{site.name} is a product of {site.owner}.</p>
+        <p className="footer-signature"><strong>{site.name}</strong> {site.tagline}</p>
         <p>For research and informational purposes only.</p>
       </div>
     </footer>
